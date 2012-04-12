@@ -1,1 +1,1 @@
-[Home](https://github.com/majutsushi/tagbar/wiki)
+See here: [Home](https://github.com/majutsushi/tagbar/wiki)
