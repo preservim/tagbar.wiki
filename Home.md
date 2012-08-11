@@ -87,3 +87,17 @@ let g:tagbar_type_scala = {
     \ ]
 \ }
 ```
+
+### go (golang.org)
+# Supported by exuberant-ctags via patches in Debian and Ubuntu via patch.
+# Just google for 'golang ctags' if you need to find something else.
+let g:tagbar_type_go = {
+	\ 'ctagstype': 'go',
+	\ 'kinds' : [
+		\'p:package',
+		\'f:function',
+		\'v:variables',
+		\'t:type',
+		\'c:const',
+		\]
+	\}
