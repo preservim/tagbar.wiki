@@ -4,6 +4,23 @@
 
 [CoffeeScript](http://coffeescript.org/) support is provided by [CoffeeTags](https://github.com/lukaszkorecki/CoffeeTags). That page explains everything about how to set up CoffeeTags with Tagbar.
 
+### Google Go
+
+If you use the [Go patch for exuberant-ctags](https://github.com/lyosha/ctags-go) or the Debian/Ubuntu package (which has it integrated), the following configuration should work:
+
+``` vim
+let g:tagbar_type_go = {
+    \ 'ctagstype': 'go',
+    \ 'kinds' : [
+        \'p:package',
+        \'f:function',
+        \'v:variables',
+        \'t:type',
+        \'c:const'
+    \]
+\}
+```
+
 ### Groovy
 
 The following Groovy configuration was provided by [Siddhartha Kasivajhula](https://github.com/countvajhula) based on [this TagList setup](http://www.objectpartners.com/2012/02/21/using-vim-as-your-grails-ide-part-1-navigating-your-project/).
@@ -86,23 +103,4 @@ let g:tagbar_type_scala = {
         \ 'm:methods'
     \ ]
 \ }
-```
-
-### Google Go
-
-If you use the [Go patch for
-exuberant-ctags](https://github.com/lyosha/ctags-go) or the Debian/Ubuntu
-package (which has it integrated), the following configuration should work:
-
-``` vim
-let g:tagbar_type_go = {
-    \ 'ctagstype': 'go',
-    \ 'kinds' : [
-        \'p:package',
-        \'f:function',
-        \'v:variables',
-        \'t:type',
-        \'c:const'
-    \]
-\}
 ```
