@@ -88,16 +88,21 @@ let g:tagbar_type_scala = {
 \ }
 ```
 
-### go (golang.org)
-# Supported by exuberant-ctags via patches in Debian and Ubuntu via patch.
-# Just google for 'golang ctags' if you need to find something else.
+### Google Go
+
+If you use the [Go patch for
+exuberant-ctags](https://github.com/lyosha/ctags-go) or the Debian/Ubuntu
+package (which has it integrated), the following configuration should work:
+
+``` vim
 let g:tagbar_type_go = {
-	\ 'ctagstype': 'go',
-	\ 'kinds' : [
-		\'p:package',
-		\'f:function',
-		\'v:variables',
-		\'t:type',
-		\'c:const',
-		\]
-	\}
+    \ 'ctagstype': 'go',
+    \ 'kinds' : [
+        \'p:package',
+        \'f:function',
+        \'v:variables',
+        \'t:type',
+        \'c:const'
+    \]
+\}
+```
