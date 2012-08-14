@@ -83,6 +83,23 @@ support scopes. Techlive Zheng has [written a
 plugin](https://github.com/techlivezheng/tagbar-phpctags) that provides better
 support through a program written in PHP itself.
 
+### Ruby
+
+The ctags fork at <https://github.com/fishman/ctags> provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
+
+``` vim
+let g:tagbar_type_ruby = {
+    \ 'kinds' : [
+        \ 'm:modules',
+        \ 'c:classes',
+        \ 'd:describes',
+        \ 'C:contexts',
+        \ 'f:methods',
+        \ 'F:singleton methods'
+    \ ]
+\ }
+```
+
 ### Scala
 
 An example configuration for Scala, which requires adding a ctags regexp configuration, is described [here](http://latestbuild.net/scala-ctags-and-vim-tagbar). Note that instead of putting the Tagbar configuration directly into one of Tagbar's files as the post suggests put this into your `~/.vimrc`:
