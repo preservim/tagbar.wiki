@@ -76,6 +76,31 @@ git checkout 1062dd31625cc002261f15e68af77eedd63a56f6
 sudo make install
 ```
 
+### Markdown
+
+Add the following to your `~/.ctags`:
+
+```
+--langdef=markdown
+--langmap=markdown:.mkd
+--regex-markdown=/^#[ \t]+(.*)/\1/h,Heading_L1/
+--regex-markdown=/^##[ \t]+(.*)/\1/i,Heading_L2/
+--regex-markdown=/^###[ \t]+(.*)/\1/k,Heading_L3/
+```
+
+... and the following in `vimrc`:
+
+``` vim
+let g:tagbar_type_markdown = {
+	\ 'ctagstype' : 'markdown',
+	\ 'kinds' : [
+		\ 'h:Heading_L1',
+		\ 'i:Heading_L2',
+		\ 'k:Heading_L3'
+	\ ]
+\ }
+```
+
 ### PHP
 
 The standard PHP parser provided by ctags is pretty rudimentary and doesn't
@@ -145,4 +170,3 @@ let g:tagbar_type_xquery = {
     \ ]
 \ }
 ```
-
