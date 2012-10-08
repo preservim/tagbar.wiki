@@ -44,7 +44,7 @@ let s:ctags_opts = '
   \ --regex-coffee=/(constructor:[[:space:]]\()@[A-Za-z.]+(,[[:space:]]@([A-Za-z.]+)){8}/\3/f,field/
   \ --regex-coffee=/(constructor:[[:space:]]\()@[A-Za-z.]+(,[[:space:]]@([A-Za-z.]+)){9}/\3/f,field/'
 
-let $CTAGS = substitute(s:ctags_opts, '\v\\([nst])', '\\\\\1', 'g')
+let $CTAGS = substitute(s:ctags_opts, '\v\\([nst]\)', '\\\\\1', 'g')
 ```
 
 ### Google Go
