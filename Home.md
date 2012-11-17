@@ -193,6 +193,7 @@ let g:tagbar_type_scala = {
 ### Xquery
 
 Put this in your `~/.ctags`:
+(make sure to copy the source, as the gist rendering will remove some of the code!)
 
 ```
 --langdef=xquery
