@@ -49,7 +49,9 @@ let $CTAGS = substitute(s:ctags_opts, '\v\\([nst]\)', '\\\\\1', 'g')
 
 ### Google Go
 
-If you use the [Go patch for exuberant-ctags](https://github.com/lyosha/ctags-go) or the Debian/Ubuntu package (which has it integrated), the following configuration should work:
+Proper Go support is provided by the [gotags](https://github.com/jstemmer/gotags) project, complete with how to configure Tagbar to make use of it.
+
+Alternatively, if you use the [Go patch for exuberant-ctags](https://github.com/lyosha/ctags-go) or the Debian/Ubuntu package (which has it integrated), the following configuration provides simple support without scopes:
 
 ``` vim
 let g:tagbar_type_go = {
