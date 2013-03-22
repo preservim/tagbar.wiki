@@ -153,6 +153,35 @@ support scopes. Techlive Zheng has [written a
 plugin](https://github.com/techlivezheng/tagbar-phpctags) that provides better
 support through a program written in PHP itself.
 
+### Puppet
+
+Quick and dirty puppet file support. Based on [this](http://comments.gmane.org/gmane.comp.sysutils.puppet.user/6152) mailing list post.
+
+Add this to your `~/.ctags`:
+
+```
+--langdef=puppet
+--langmap=puppet:.pp
+--regex-puppet=/^class[ \t]*([:a-zA-Z0-9_\-]+)[ \t]*/\1/c,class/
+--regex-puppet=/^site[ \t]*([a-zA-Z0-9_\-]+)[ \t]*/\1/s,site/
+--regex-puppet=/^node[ \t]*([a-zA-Z0-9_\-]+)[ \t]*/\1/n,node/
+--regex-puppet=/^define[ \t]*([:a-zA-Z0-9_\-]+)[ \t]*/\1/d,definition/
+```
+
+And add this to your `.vimrc`:
+
+``` vim
+let g:tagbar_type_puppet = {
+    \ 'ctagstype': 'puppet',
+    \ 'kinds': [
+        \'c:class',
+        \'s:site',
+        \'n:node',
+        \'d:definition'
+      \]
+    \}
+```
+
 ### Ruby
 
 The ctags fork at <https://github.com/fishman/ctags> provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
