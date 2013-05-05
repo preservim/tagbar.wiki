@@ -47,6 +47,21 @@ let s:ctags_opts = '
 let $CTAGS = substitute(s:ctags_opts, '\v\\([nst]\)', '\\\\\1', 'g')
 ```
 
+### CSS
+
+CSS support requires the use of a [patched CTags installation](https://github.com/fishman/ctags), and the following `vimrc` configuration:
+
+```vim
+let g:tagbar_type_css = {
+\ 'ctagstype' : 'Css',
+    \ 'kinds'     : [
+        \ 'c:classes',
+        \ 's:selectors',
+        \ 'i:identities'
+    \ ]
+\ }
+```
+
 ### Google Go
 
 Proper Go support is provided by the [gotags](https://github.com/jstemmer/gotags) project, complete with how to configure Tagbar to make use of it.
