@@ -1,5 +1,32 @@
 ## Support for additional filetypes
-
+### Ada
+Needs excuberant-ctags with Ada support: [rtyler/ctags](https://github.com/rtyler/ctags).
+```vim
+let g:tagbar_type_ada = {
+    \ 'ctagstype': 'ada',
+    \ 'kinds' : [
+        \'P:package specs',
+        \'p:packages',
+        \'t:type',
+        \'u:subtypes',
+        \'c:record type components',
+        \'l:enum type literals',
+        \'v:variables',
+        \'f:formal parameters',
+        \'n:constants',
+        \'x:exceptions',
+        \'R:subprogram specs',
+        \'r:subprograms',
+        \'K:task specs',
+        \'k:tasks',
+        \'O:protected data specs',
+        \'o:protected data',
+        \'e:entries',
+        \'b:labels',
+        \'i:identifiers'
+    \]
+    \}
+```
 ### CoffeeScript
 
 [CoffeeScript](http://coffeescript.org/) support is provided by [CoffeeTags](https://github.com/lukaszkorecki/CoffeeTags). That page explains everything about how to set up CoffeeTags with Tagbar.
