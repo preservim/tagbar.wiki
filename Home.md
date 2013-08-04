@@ -224,6 +224,33 @@ let g:tagbar_type_puppet = {
     \}
 ```
 
+### R
+
+Quick-and-dirty R support based on [this](http://stackoverflow.com/a/14542786/1927108) answer on StackOverflow:
+
+Add this to your `~/.ctags`:
+
+```
+--langdef=R
+--langmap=r:.R.r
+--regex-R=/^[ \t]*"?([.A-Za-z][.A-Za-z0-9_]*)"?[ \t]*<-[ \t]function/\1/f,Functions/
+--regex-R=/^"?([.A-Za-z][.A-Za-z0-9_]*)"?[ \t]*<-[ \t][^f][^u][^n][^c][^t][^i][^o][^n]/\1/g,GlobalVars/ 
+--regex-R=/[ \t]"?([.A-Za-z][.A-Za-z0-9_]*)"?[ \t]*<-[ \t][^f][^u][^n][^c][^t][^i][^o][^n]/\1/v,FunctionVariables/
+```
+
+And add this to your `.vimrc`:
+
+``` vim
+let g:tagbar_type_r = {
+    \ 'ctagstype' : 'r',
+    \ 'kinds'     : [
+        \ 'f:Functions',
+        \ 'g:GlobalVariables',
+        \ 'v:FunctionVariables',
+    \ ]
+\ }
+```
+
 ### Ruby
 
 The ctags fork at <https://github.com/fishman/ctags> provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
