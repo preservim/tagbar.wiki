@@ -188,6 +188,31 @@ let g:tagbar_type_markdown = {
 \ }
 ```
 
+### NASL
+
+Add the following to your `~/.ctags`:
+
+```
+--langdef=nasl
+--langmap=nasl:.inc
+--regex-nasl=/^[ \t]*function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/f,function/
+--regex-nasl=/^([_a-zA-Z][_a-zA-Z0-9]*)[ \t]*=/\1/v,variable/
+--regex-nasl=/^global_var ([_a-zA-Z][_a-zA-Z0-9]*)/\1/g,global/
+```
+
+... and the following in `vimrc`:
+
+``` vim
+let g:tagbar_type_nasl = {
+	\ 'ctagstype' : 'nasl',
+	\ 'kinds'     : [
+		\ 'f:function',
+		\ 'v:variables',
+		\ 'g:globals',
+	\ ]
+\ }
+```
+
 ### PHP
 
 The standard PHP parser provided by ctags is pretty rudimentary and doesn't
