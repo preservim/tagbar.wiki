@@ -89,6 +89,10 @@ let g:tagbar_type_css = {
 \ }
 ```
 
+### Clojure
+
+See (http://clojurewise.blogspot.cz/2010/03/using-ctags-with-clojure.html).
+
 ### Google Go
 
 Proper Go support is provided by the [gotags](https://github.com/jstemmer/gotags) project, complete with how to configure Tagbar to make use of it.
