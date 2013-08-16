@@ -27,6 +27,11 @@ let g:tagbar_type_ada = {
     \]
     \}
 ```
+
+### Clojure
+
+See (http://clojurewise.blogspot.cz/2010/03/using-ctags-with-clojure.html).
+
 ### CoffeeScript
 
 [CoffeeScript](http://coffeescript.org/) support is provided by [CoffeeTags](https://github.com/lukaszkorecki/CoffeeTags). That page explains everything about how to set up CoffeeTags with Tagbar.
@@ -88,10 +93,6 @@ let g:tagbar_type_css = {
     \ ]
 \ }
 ```
-
-### Clojure
-
-See (http://clojurewise.blogspot.cz/2010/03/using-ctags-with-clojure.html).
 
 ### Google Go
 
