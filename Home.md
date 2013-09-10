@@ -28,6 +28,46 @@ let g:tagbar_type_ada = {
     \}
 ```
 
+### AsciiDoc
+
+*Single-line section titles only. Hierarchy is produced synthetically since regex matching does support scopes.*
+
+Add the following to your `~/.ctags`:
+
+```
+--langdef=asciidoc
+--langmap=asciidoc:.ad.adoc.asciidoc
+--regex-asciidoc=/^=[ \t]+(.*)/# \1/s,Section_L0/
+--regex-asciidoc=/^==[ \t]+(.*)/. \1/s,Section_L1/
+--regex-asciidoc=/^===[ \t]+(.*)/. . \1/s,Section_L2/
+--regex-asciidoc=/^====[ \t]+(.*)/. . . \1/s,Section_L3/
+--regex-asciidoc=/^=====[ \t]+(.*)/. . . . \1/s,Section_L4/
+```
+
+... and the following in `vimrc`:
+
+``` vim
+let g:tagbar_type_asciidoc = {
+	\ 'ctagstype' : 'asciidoc',
+	\ 'kinds' : [
+		\ 's:Table of Contents'
+	\ ]
+\ }
+```
+
+Appears as:
+
+```
+Table of Contents
+# Document Title
+. Chapter A
+. . Section A
+. . Section B
+. . . Subsection
+. . Section C
+. Chapter B
+```
+
 ### Clojure
 
 See (http://clojurewise.blogspot.cz/2010/03/using-ctags-with-clojure.html).
