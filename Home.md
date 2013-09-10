@@ -30,7 +30,7 @@ let g:tagbar_type_ada = {
 
 ### AsciiDoc
 
-*Single-line section titles only. Hierarchy is produced synthetically since regex matching does support scopes.*
+*Single-line section titles only. Hierarchy is produced synthetically since regex matching does not support scopes.*
 
 Add the following to your `~/.ctags`:
 
