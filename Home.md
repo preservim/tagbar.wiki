@@ -208,6 +208,10 @@ git checkout 1062dd31625cc002261f15e68af77eedd63a56f6
 sudo make install
 ```
 
+For newer node versions you probably also need to apply [this patch](https://github.com/mozilla/doctorjs/pull/54), or you can try [this fork](https://github.com/faceleg/doctorjs) that already has support for newer nodes.
+
+In addition there is [a new project](https://github.com/ramitos/jsctags) that uses the [tern](https://github.com/marijnh/tern) library that tries to provide JavaScript integration support for IDEs. Exuberant ctags output support is currently [work in progress](https://github.com/ramitos/jsctags/issues/2).
+
 ### Markdown
 
 Add the following to your `~/.ctags`:
