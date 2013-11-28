@@ -237,6 +237,25 @@ let g:tagbar_type_markdown = {
 \ }
 ```
 
+Alternatively, you can use [markdown2ctags](/jszakmeister/markdown2ctags) to generate the tags.  It handles both the ATX-style headings, like the above, and the underline (Settext) style headings.  It also understands nesting, so you can see a proper tree in TagBar.  Simply put the script somewhere and this to your `~/.vimrc`:
+
+```vim
+let g:tagbar_type_markdown = {
+    \ 'ctagstype': 'markdown',
+    \ 'ctagsbin' : '/path/to/markdown2ctags.py',
+    \ 'ctagsargs' : '-f - --sort=yes',
+    \ 'kinds' : [
+        \ 's:sections',
+        \ 'i:images'
+    \ ],
+    \ 'sro' : '|',
+    \ 'kind2scope' : {
+        \ 's' : 'section',
+    \ },
+    \ 'sort': 0,
+\ }
+```
+
 ### NASL
 
 Add the following to your `~/.ctags`:
