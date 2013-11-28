@@ -348,8 +348,8 @@ let g:tagbar_type_r = {
 
 You can use [rst2ctags](/jszakmeister/rst2ctags) to generate a ctags-compatible tags file for the sections of a reStructuredText document.  Docutils is notoriously slow, so the script implements into own parsing technique to keep it fast.  Put the script somewhere and include this in your `~/.vimrc`:
 
-```
-let g:tagbar_type_markdown = {
+```vim
+let g:tagbar_type_rst = {
     \ 'ctagstype': 'rst',
     \ 'ctagsbin' : '/path/to/rst2ctags.py',
     \ 'ctagsargs' : '-f - --sort=yes',
