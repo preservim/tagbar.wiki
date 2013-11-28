@@ -344,6 +344,27 @@ let g:tagbar_type_r = {
 \ }
 ```
 
+### reStructuredText
+
+You can use [rst2ctags](/jszakmeister/rst2ctags) to generate a ctags-compatible tags file for the sections of a reStructuredText document.  Docutils is notoriously slow, so the script implements into own parsing technique to keep it fast.  Put the script somewhere and include this in your `~/.vimrc`:
+
+```
+let g:tagbar_type_markdown = {
+    \ 'ctagstype': 'rst',
+    \ 'ctagsbin' : '/path/to/rst2ctags.py',
+    \ 'ctagsargs' : '-f - --sort=yes',
+    \ 'kinds' : [
+        \ 's:sections',
+        \ 'i:images'
+    \ ],
+    \ 'sro' : '|',
+    \ 'kind2scope' : {
+        \ 's' : 'section',
+    \ },
+    \ 'sort': 0,
+\ }
+```
+
 ### Ruby
 
 The ctags fork at <https://github.com/fishman/ctags> provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
