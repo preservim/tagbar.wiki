@@ -204,7 +204,7 @@ let g:tagbar_type_javascript = {
 
 Note that currently there is a bug in jsctags that will cause all tags to be reported as top-level tags instead of in their proper scopes (see here for progress on the bug: <https://github.com/mozilla/doctorjs/issues/5>).
 
-In order to get **proper support for scopes** you can check out an older, working version by doing this in a git clone of jsctags (note: this only works with node 0.60 or less):
+In order to get **proper support for scopes** you can check out an older, working version by doing this in a git clone of jsctags (note: this only works with node 0.4x):
 
 ```
 git checkout 1062dd31625cc002261f15e68af77eedd63a56f6
