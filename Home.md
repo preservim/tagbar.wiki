@@ -191,6 +191,9 @@ Haskell support is provided by [lushtags](https://github.com/bitc/lushtags).
 
 ### JavaScript
 
+There are three options to generate an Exuberant Ctags file, 2 of which are partially working with more or less hacking, the last one is still in early development.
+
+##### jsctags (doctorjs)
 [jsctags](https://github.com/mozilla/doctorjs) has much better support for JavaScript than standard Exuberant Ctags and is itself written in JavaScript. Tagbar already includes support for jsctags, so if your `jsctags` executable is in your `$PATH` it should just work. If it is not in your `$PATH` you have to copy this into your `~/.vimrc` and adjust the path accordingly:
 
 ``` vim
@@ -201,10 +204,11 @@ let g:tagbar_type_javascript = {
 
 Note that currently there is a bug in jsctags that will cause all tags to be reported as top-level tags instead of in their proper scopes (see here for progress on the bug: <https://github.com/mozilla/doctorjs/issues/5>).
 
-In order to get proper support for scopes you can check out an older, working version by doing this in a git clone of jsctags:
+In order to get **proper support for scopes** you can check out an older, working version by doing this in a git clone of jsctags (note: this only works with node 0.60 or less):
 
 ```
 git checkout 1062dd31625cc002261f15e68af77eedd63a56f6
+git submodule update --init --recursive
 sudo make install
 ```
 
@@ -215,6 +219,25 @@ For either one, you must install Narcissus too.
 git submodule update --init --recursive
 sudo make install
 ```
+
+##### Exuberant Ctags (Vanilla)
+The simplest option of all, just append the following code to your `~/.ctags` file. Use this method only when viewing older simple JavaScript files, as scopes and the modern way of JavaScript development is not supported.
+
+```
+--langdef=js
+--langmap=js:.js
+--regex-JavaScript=/([A-Za-z0-9._$]+)[ \t]*[:=][ \t]*\{/\1/o,object/
+
+--regex-JavaScript=/([A-Za-z0-9._$'"()]+)[ \t]*[:][ \t]*function[ \t]*\([^)]*\)/\1/f,function/
+
+--regex-JavaScript=/([A-Za-z0-9._$]+)[ \t]*[:=][ \t]*\[/\1/a,array/
+
+--regex-JavaScript=/([^= ]+)[ \t]*=[ \t]*'[^']*'/\1/s,string/
+
+--regex-JavaScript=/([^= ]+)[ \t]*=[ \t]*"[^"]*"/\1/s,string/
+```
+
+##### jsctags (tern-based) ** Experimental WIP **
 
 In addition there is [a new project](https://github.com/ramitos/jsctags) that uses the [tern](https://github.com/marijnh/tern) library that tries to provide JavaScript integration support for IDEs. Exuberant ctags output support is currently [work in progress](https://github.com/ramitos/jsctags/issues/2).
 
