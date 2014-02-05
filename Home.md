@@ -433,6 +433,26 @@ let g:tagbar_type_scala = {
 \ }
 ```
 
+### UltiSnips
+To get a simplistic but nice list of snippets while you're editing your [UltiSnips](https://github.com/SirVer/ultisnips) files, put this inside your `~/.ctags`:
+
+```
+--langdef=snippets
+--langmap=snippets:.snippets
+--regex-snippets=/^snippet (.*)/\1/s,snippet/
+```
+
+... and the following in your `~/.vimrc`:
+
+```vim
+let g:tagbar_type_snippets = {
+    \ 'ctagstype' : 'snippets',
+    \ 'kinds' : [
+        \ 's:snippets',
+    \ ]
+\ }
+```
+
 ### Xquery
 
 Put this in your `~/.ctags`:
