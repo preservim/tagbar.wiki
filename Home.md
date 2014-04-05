@@ -28,6 +28,21 @@ let g:tagbar_type_ada = {
     \}
 ```
 
+### ArmAsm
+If you installed [alisdair/vim-armasm](https://github.com/alisdair/vim-armasm) for syntax coloring of ARM assembly, add the following to you `.vimrc`:
+```
+let g:tagbar_type_armasm = {
+    \ 'ctagsbin'  : 'ctags',
+    \ 'ctagsargs' : '-f- --format=2 --excmd=pattern --fields=nksSa --extra= --sort=no --language-force=asm',
+    \ 'kinds' : [
+        \ 'm:macros:0:1',
+        \ 't:types:0:1',
+        \ 'd:defines:0:1',
+        \ 'l:labels:0:1'
+    \ ]
+\}
+```
+
 ### AsciiDoc
 
 *Single-line section titles only. Hierarchy is produced synthetically since regex matching does not support scopes.*
