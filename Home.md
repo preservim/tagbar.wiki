@@ -463,7 +463,7 @@ let g:tagbar_type_ruby = {
 
 ### Scala
 
-An example configuration for Scala, which requires adding a ctags regexp configuration, is described [here](http://latestbuild.net/scala-ctags-and-vim-tagbar). Note that instead of putting the Tagbar configuration directly into one of Tagbar's files as the post suggests put this into your `~/.vimrc`:
+An example configuration for Scala, which requires adding a ctags regexp configuration, is described [here](http://leonard.io/blog/2013/04/editing-scala-with-vim/). Note that instead of putting the Tagbar configuration directly into one of Tagbar's files as the post suggests put this into your `~/.vimrc`:
 
 ``` vim
 let g:tagbar_type_scala = {
