@@ -241,9 +241,34 @@ let g:tagbar_type_haskell = {
 
 ### JavaScript
 
-There are three options to generate an Exuberant Ctags file, 2 of which are partially working with more or less hacking, the last one is still in early development.
+There are two valid options to generate an Exuberant Ctags file.
 
-##### jsctags (doctorjs)
+##### [jsctags](https://github.com/ramitos/jsctags) (*depends on* [Tern](https://github.com/marijnh/tern_for_vim)) ** Recommended **
+It works as expected and thanks to Tern, it recognizes the return value of functions and variable types, which comes extremely handy in a loosely-typed language. `jsctags`, by default, outputs a JSON file, but with the `-f` flag, the resulting file is ctags-compatible.
+
+- Install `tern_for_vim` using the pathogen, neobundle, vundle, etc.
+- Navigate to the tern folder and execute in the shell, the following command: `npm install` (if it doesn't work, try prepending `sudo`).
+- Follow the install instruction from `ramitos/jsctags`.
+
+
+##### Exuberant Ctags (Vanilla)
+The simplest option of all, just append the following code to your `~/.ctags` file. Use this method only when viewing older simple JavaScript files, as scopes and the modern way of JavaScript development is not supported.
+
+```
+--langdef=js
+--langmap=js:.js
+--regex-JavaScript=/([A-Za-z0-9._$]+)[ \t]*[:=][ \t]*\{/\1/o,object/
+
+--regex-JavaScript=/([A-Za-z0-9._$'"()]+)[ \t]*[:][ \t]*function[ \t]*\([^)]*\)/\1/f,function/
+
+--regex-JavaScript=/([A-Za-z0-9._$]+)[ \t]*[:=][ \t]*\[/\1/a,array/
+
+--regex-JavaScript=/([^= ]+)[ \t]*=[ \t]*'[^']*'/\1/s,string/
+
+--regex-JavaScript=/([^= ]+)[ \t]*=[ \t]*"[^"]*"/\1/s,string/
+```
+
+##### jsctags (doctorjs) [ABANDONED]
 [jsctags](https://github.com/mozilla/doctorjs) has much better support for JavaScript than standard Exuberant Ctags and is itself written in JavaScript. Tagbar already includes support for jsctags, so if your `jsctags` executable is in your `$PATH` it should just work. If it is not in your `$PATH` you have to copy this into your `~/.vimrc` and adjust the path accordingly:
 
 ``` vim
@@ -270,26 +295,8 @@ git submodule update --init --recursive
 sudo make install
 ```
 
-##### Exuberant Ctags (Vanilla)
-The simplest option of all, just append the following code to your `~/.ctags` file. Use this method only when viewing older simple JavaScript files, as scopes and the modern way of JavaScript development is not supported.
 
-```
---langdef=js
---langmap=js:.js
---regex-JavaScript=/([A-Za-z0-9._$]+)[ \t]*[:=][ \t]*\{/\1/o,object/
 
---regex-JavaScript=/([A-Za-z0-9._$'"()]+)[ \t]*[:][ \t]*function[ \t]*\([^)]*\)/\1/f,function/
-
---regex-JavaScript=/([A-Za-z0-9._$]+)[ \t]*[:=][ \t]*\[/\1/a,array/
-
---regex-JavaScript=/([^= ]+)[ \t]*=[ \t]*'[^']*'/\1/s,string/
-
---regex-JavaScript=/([^= ]+)[ \t]*=[ \t]*"[^"]*"/\1/s,string/
-```
-
-##### jsctags (tern-based) ** Experimental WIP **
-
-In addition there is [a new project](https://github.com/ramitos/jsctags) that uses the [tern](https://github.com/marijnh/tern) library that tries to provide JavaScript integration support for IDEs. Exuberant ctags output support is currently [work in progress](https://github.com/ramitos/jsctags/issues/2).
 
 ### Markdown
 
