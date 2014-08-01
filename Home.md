@@ -535,6 +535,26 @@ let g:tagbar_type_xquery = {
 \ }
 ```
 
+### XSLT
+
+Put this in your `~/.ctags`:
+```
+--langdef=xslt
+--langmap=xslt:.xsl
+--regex-xslt=/<xsl:variable.*name="(\S+)".*>/\1/v,variable/
+--regex-xslt=/<xsl:template.*name="(\S+)".*>/\1/t,template/
+```
+Put this in your `~/.vimrc`:
+```
+let g:tagbar_type_xslt = {
+  \ 'ctagstype' : 'xslt',
+  \ 'kinds' : [
+    \ 'v:variables',
+    \ 't:templates'
+  \ ]
+\}
+```
+
 ### VHDL
 
 Put this in your .vimrc:
