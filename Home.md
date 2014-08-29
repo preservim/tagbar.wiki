@@ -296,6 +296,24 @@ sudo make install
 ```
 
 
+### Makefile (targets)
+
+To add support for jumping to Makefile targets, add the following to your `~/.ctags`:
+
+```
+--regex-make=/^\s*[^#]([^:]*):/\1/t,target/
+```
+
+... and the following in `vimrc`:
+
+```vim
+let g:tagbar_type_make = {
+            \ 'kinds':[
+                \ 'm:macros',
+                \ 't:targets'
+            \ ]
+\}
+```
 
 
 ### Markdown
