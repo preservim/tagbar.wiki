@@ -239,6 +239,32 @@ let g:tagbar_type_haskell = {
 \ }
 ```
 
+### IDL (Interactive Data Language)
+
+Add the following to your `~/.ctags`:
+
+```
+--langdef=IDL
+--langmap=IDL:.pro
+--regex-IDL=/^function[ \t]+([a-zA-Z0-9_:]+)/\1/f,function/i
+--regex-IDL=/^pro[ \t]+([a-zA-Z0-9_:]+)/\1/p,procedure/i
+--regex-IDL=/^common[ \t]+([a-zA-Z0-9_:]+)/\1/c,common/i
+```
+
+... and the following in `vimrc`:
+
+``` vim
+let g:tagbar_type_idlang = {
+    \ 'ctagstype' : 'IDL',
+    \ 'kinds' : [
+        \ 'p:Procedures',
+        \ 'f:Functions',
+        \ 'c:Common Blocks'
+        \ ]
+    \ }
+
+```
+
 ### JavaScript
 
 There are two valid options to generate an Exuberant Ctags file.
