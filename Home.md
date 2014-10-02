@@ -241,14 +241,15 @@ let g:tagbar_type_haskell = {
 
 ### IDL (Interactive Data Language)
 
+IDL seems to ignore indentation, hence the optional white space at the start of a line.
 Add the following to your `~/.ctags`:
 
 ```
 --langdef=IDL
 --langmap=IDL:.pro
---regex-IDL=/^function[ \t]+([a-zA-Z0-9_:]+)/\1/f,function/i
---regex-IDL=/^pro[ \t]+([a-zA-Z0-9_:]+)/\1/p,procedure/i
---regex-IDL=/^common[ \t]+([a-zA-Z0-9_:]+)/\1/c,common/i
+--regex-IDL=/^[ \t]*function[ \t]+([a-zA-Z0-9_:]+)/\1/f,function/i
+--regex-IDL=/^[ \t]*pro[ \t]+([a-zA-Z0-9_:]+)/\1/p,procedure/i
+--regex-IDL=/^[ \t]*common[ \t]+([a-zA-Z0-9_:]+)/\1/c,common/i
 ```
 
 ... and the following in `vimrc`:
