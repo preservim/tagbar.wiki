@@ -262,7 +262,6 @@ let g:tagbar_type_idlang = {
         \ 'c:Common Blocks'
         \ ]
     \ }
-
 ```
 
 ### JavaScript
