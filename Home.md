@@ -52,11 +52,18 @@ Add the following to your `~/.ctags`:
 ```
 --langdef=asciidoc
 --langmap=asciidoc:.ad.adoc.asciidoc
---regex-asciidoc=/^=[ \t]+(.*)/# \1/s,Section_L0/
---regex-asciidoc=/^==[ \t]+(.*)/. \1/s,Section_L1/
---regex-asciidoc=/^===[ \t]+(.*)/. . \1/s,Section_L2/
---regex-asciidoc=/^====[ \t]+(.*)/. . . \1/s,Section_L3/
---regex-asciidoc=/^=====[ \t]+(.*)/. . . . \1/s,Section_L4/
+--regex-asciidoc=/^=[ \t]+(.*)/# \1/h/
+--regex-asciidoc=/^==[ \t]+(.*)/. \1/h/
+--regex-asciidoc=/^===[ \t]+(.*)/. . \1/h/
+--regex-asciidoc=/^====[ \t]+(.*)/. . . \1/h/
+--regex-asciidoc=/^=====[ \t]+(.*)/. . . . \1/h/
+--regex-asciidoc=/^======[ \t]+(.*)/. . . . \1/h/
+--regex-asciidoc=/^=======[ \t]+(.*)/. . . . \1/h/
+--regex-asciidoc=/\[\[([^]]+)\]\]/\1/a/
+--regex-asciidoc=/^\.([^\|]+)$/\1/t/
+--regex-asciidoc=/image::([^\[]+)/\1/i/
+--regex-asciidoc=/image:([^:][^\[]+)/\1/I/
+--regex-asciidoc=/include::([^\[]+)/\1/n/
 ```
 
 ... and the following in `vimrc`:
@@ -65,8 +72,14 @@ Add the following to your `~/.ctags`:
 let g:tagbar_type_asciidoc = {
     \ 'ctagstype' : 'asciidoc',
     \ 'kinds' : [
-        \ 's:Table of Contents'
-    \ ]
+        \ 'h:table of contents',
+        \ 'a:anchors:1',
+        \ 't:titles:1',
+        \ 'n:includes:1',
+        \ 'i:images:1',
+        \ 'I:inline images:1'
+    \ ],
+    \ 'sort' : 0
 \ }
 ```
 
