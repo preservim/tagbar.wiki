@@ -63,10 +63,10 @@ Add the following to your `~/.ctags`:
 
 ``` vim
 let g:tagbar_type_asciidoc = {
-	\ 'ctagstype' : 'asciidoc',
-	\ 'kinds' : [
-		\ 's:Table of Contents'
-	\ ]
+    \ 'ctagstype' : 'asciidoc',
+    \ 'kinds' : [
+        \ 's:Table of Contents'
+    \ ]
 \ }
 ```
 
@@ -105,7 +105,7 @@ let g:tagbar_type_coffee = {
     \ ]
 \ }
 
-" Posix regular expressions for matching interesting items. Since this will 
+" Posix regular expressions for matching interesting items. Since this will
 " be passed as an environment variable, no whitespace can exist in the options
 " so [:space:] is used instead of normal whitespaces.
 " Adapted from: https://gist.github.com/2901844
@@ -202,7 +202,7 @@ let g:tagbar_type_groovy = {
 
 ### Haskell
 
-The easier way to get Haskell support is to use [lushtags](https://github.com/bitc/lushtags). However, lushtags does not seem to be able to parse files with do notation (failed parses result in empty an tagbar) and has not been properly updated for a while. 
+The easier way to get Haskell support is to use [lushtags](https://github.com/bitc/lushtags). However, lushtags does not seem to be able to parse files with do notation (failed parses result in empty an tagbar) and has not been properly updated for a while.
 
 A more reliable alternative is [hasktags](http://hackage.haskell.org/package/hasktags). Add the following to you `.vimrc`.
 ```
@@ -358,12 +358,12 @@ Add the following to your `~/.ctags`:
 
 ``` vim
 let g:tagbar_type_markdown = {
-	\ 'ctagstype' : 'markdown',
-	\ 'kinds' : [
-		\ 'h:Heading_L1',
-		\ 'i:Heading_L2',
-		\ 'k:Heading_L3'
-	\ ]
+    \ 'ctagstype' : 'markdown',
+    \ 'kinds' : [
+        \ 'h:Heading_L1',
+        \ 'i:Heading_L2',
+        \ 'k:Heading_L3'
+    \ ]
 \ }
 ```
 
@@ -402,12 +402,12 @@ Add the following to your `~/.ctags`:
 
 ``` vim
 let g:tagbar_type_nasl = {
-	\ 'ctagstype' : 'nasl',
-	\ 'kinds'     : [
-		\ 'f:function',
-		\ 'v:variables',
-		\ 'g:globals',
-	\ ]
+    \ 'ctagstype' : 'nasl',
+    \ 'kinds'     : [
+        \ 'f:function',
+        \ 'v:variables',
+        \ 'g:globals',
+    \ ]
 \ }
 ```
 
@@ -457,7 +457,7 @@ Add this to your `~/.ctags`:
 --langdef=R
 --langmap=r:.R.r
 --regex-R=/^[ \t]*"?([.A-Za-z][.A-Za-z0-9_]*)"?[ \t]*<-[ \t]function/\1/f,Functions/
---regex-R=/^"?([.A-Za-z][.A-Za-z0-9_]*)"?[ \t]*<-[ \t][^f][^u][^n][^c][^t][^i][^o][^n]/\1/g,GlobalVars/ 
+--regex-R=/^"?([.A-Za-z][.A-Za-z0-9_]*)"?[ \t]*<-[ \t][^f][^u][^n][^c][^t][^i][^o][^n]/\1/g,GlobalVars/
 --regex-R=/[ \t]"?([.A-Za-z][.A-Za-z0-9_]*)"?[ \t]*<-[ \t][^f][^u][^n][^c][^t][^i][^o][^n]/\1/v,FunctionVariables/
 ```
 
