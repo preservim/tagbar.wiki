@@ -431,6 +431,27 @@ support scopes. Techlive Zheng has [written a
 plugin](https://github.com/techlivezheng/tagbar-phpctags) that provides better
 support through a program written in PHP itself.
 
+### PowerShell
+Added to ~/ctags.cnf (On Win7):
+```
+--langdef=powershell
+--langmap=powershell:.ps1.psm1
+--regex-powershell=/^[Ff]unction[\t ]*([a-zA-Z0-9_-]+)/\1/f,function/
+--regex-powershell=/^[Ff]ilter[\t ]*([a-zA-Z0-9_-]+)/\1/i,filter/
+--regex-powershell=/^[sS]et-[Aa]lias[\t ]*([a-zA-Z0-9_-]+)/\1/a,alias/
+```
+Add this to _vimrc:
+```
+let g:tagbar_type_ps1 = {
+    \ 'ctagstype' : 'powershell',
+    \ 'kinds'     : [
+        \ 'f:function',
+        \ 'i:filter',
+        \ 'a:alias'
+    \ ]
+\ }
+```
+
 ### Puppet
 
 Quick and dirty puppet file support. Based on [this](http://comments.gmane.org/gmane.comp.sysutils.puppet.user/6152) mailing list post.
