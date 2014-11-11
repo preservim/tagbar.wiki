@@ -729,3 +729,31 @@ And this into your .vimrc
     \]
     \}
 ```
+###D
+Install patched ctags from [here](https://github.com/snosov1/ctags-d) and add next to your .vimrc
+```
+let g:tagbar_type_d = {
+    \ 'ctagstype' : 'd',
+    \ 'kinds'     : [
+        \ 'c:classes:0:1',
+        \ 'f:functions',
+        \ 'g:enums',
+        \ 'u:unions',
+        \ 's:structs',
+        \ 'm:members'
+    \ ],
+    \'sro': '.',
+    \ 'kind2scope' : {
+        \ 'c' : 'class',
+        \ 'g' : 'enum',
+        \ 's' : 'struct',
+        \ 'u' : 'union'
+    \},
+    \ 'scope2kind' : {
+        \ 'enum'      : 'g',
+        \ 'class'     : 'c',
+        \ 'struct'    : 's',
+        \ 'union'     : 'u'
+    \ }
+\ }
+```
