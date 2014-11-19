@@ -1,4 +1,4 @@
-`~/.ctags`
+**~/.ctags**
 
 ``--exclude=.svn``
 
@@ -28,7 +28,7 @@
 ``--languages=systemverilog,C,C++``
 
 
-`~/.vimrc
+**~/.vimrc**
 
 `let g:tagbar_type_systemverilog= {`
     `\ 'ctagstype' : 'systemverilog',`
