@@ -793,3 +793,6 @@ let g:tagbar_type_systemverilog= {
         \'a:parameters' 
   \]
 \}
+
+
+Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
