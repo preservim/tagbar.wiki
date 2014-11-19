@@ -29,18 +29,17 @@
 
 ~/.vimrc
 
-`let g:tagbar_type_systemverilog= {`
-    `\ 'ctagstype' : 'systemverilog',`
-    `\ 'kinds'     : [`
-        `\'c:classes',`
-        `\'t:tasks',`
-        `\'f:functions',`
-        `\'m:modules',`
-        `\'i:interfaces',`
-        `\'v:variables',`
-        `\'d:defines',`
-        `\'e:typedefs',`
-        `\'a:parameters' `
-  `\]`
-`\}`
-
+let g:tagbar_type_systemverilog= {
+    \ 'ctagstype' : 'systemverilog',
+    \ 'kinds'     : [
+        \'c:classes',
+        \'t:tasks',
+        \'f:functions',
+        \'m:modules',
+        \'i:interfaces',
+        \'v:variables',
+        \'d:defines',
+        \'e:typedefs',
+        \'a:parameters' 
+  \]
+\}
