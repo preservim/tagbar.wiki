@@ -758,10 +758,10 @@ let g:tagbar_type_d = {
 \ }
 ```
 
-
+###systemverilog
 
 ~/.ctags
-
+```
 --exclude=.svn
 
 --langdef=systemverilog --langmap=systemverilog:.v.vg.sv.svh.tv.vinc.f
@@ -775,9 +775,9 @@ let g:tagbar_type_d = {
 --systemverilog-kinds=+ctfmpied
 
 #--languages=systemverilog --languages=systemverilog,C,C++
-
+```
 ~/.vimrc
-
+```
 
 let g:tagbar_type_systemverilog= {
     \ 'ctagstype' : 'systemverilog',
@@ -794,5 +794,5 @@ let g:tagbar_type_systemverilog= {
   \]
 \}
 
-
+```
 Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
