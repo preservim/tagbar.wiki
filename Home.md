@@ -568,6 +568,40 @@ let g:tagbar_type_scala = {
 \ }
 ```
 
+### systemverilog
+
+~/.ctags
+
+```
+--langdef=systemverilog --langmap=systemverilog:.v.vg.sv.svh.tv.vinc.f
+--regex-systemverilog=/^\s*(\b(static|local|virtual|protected)\b)*\s*\bclass\b\s*(\b\w+\b)/\3/c,class/ --regex-systemverilog=/^\s*(\b(static|local|virtual|protected)\b)*\s*\btask\b\s*(\b(static|automatic)\b)?\s*(\w+::)?\s*(\b\w+\b)/\6/t,task/ --regex-systemverilog=/^\s*(\b(static|local|virtual|protected)\b)*\s*\bfunction\b\s*(\b(\w+)\b)?\s*(\w+::)?\s*(\b\w+\b)/\6/f,function/
+--regex-systemverilog=/^\s*\bmodule\b\s*(\b\w+\b)/\1/m,module/ --regex-systemverilog=/^\s*\bprogram\b\s*(\b\w+\b)/\1/p,program/ --regex-systemverilog=/^\s*\binterface\b\s*(\b\w+\b)/\1/i,interface/ --regex-systemverilog=/^\s*\btypedef\b\s+.*\s+(\b\w+\b)\s*;/\1/e,typedef/ --regex-systemverilog=/^\s*define\b\s*(\w+)/\1/d,define/ --regex-systemverilog=/}\s*(\b\w+\b)\s*;/\1/e,typedef/
+--regex-systemverilog=/^\s*(\b(static|local|private|rand)\b)*\s*(\b(shortint|int|longint)\b)\s*(\bunsigned\b)?(\s*\[.+\])*\s*(\b\w+\b)/\7/v,variable/ --regex-systemverilog=/^\s*(\b(static|local|private|rand)\b)*\s*(\b(byte|bit|logic|reg|integer|time)\b)(\s*\[.+\])*\s*(\b\w+\b)/\6/v,variable/ --regex-systemverilog=/^\s*(\b(static|local|private)\b)*\s*(\b(real|shortreal|chandle|string|event)\b)(\s*\[.+\])*\s*(\b\w+\b)/\6/v,variable/ --regex-systemverilog=/(\b(input|output|inout)\b)?\s*(\[.+\])*\s*(\b(wire|reg|logic)\b)\s*(\[.+\])*\s*(#(\(.+\)|\S+)\))?\s*(\b\w+\b)/\9/v,variable/ --regex-systemverilog=/(\b(parameter|localparam)\b).+(\b\w+\b)\s*=/\3/a,parameter/
+--systemverilog-kinds=+ctfmpied
+```
+
+~/.vimrc
+
+```
+let g:tagbar_type_systemverilog= {
+    \ 'ctagstype' : 'systemverilog',
+    \ 'kinds'     : [
+        \'c:classes',
+        \'t:tasks',
+        \'f:functions',
+        \'m:modules',
+        \'i:interfaces',
+        \'v:variables',
+        \'d:defines',
+        \'e:typedefs',
+        \'a:parameters'
+  \]
+\}
+
+```
+
+Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
+
 ### UltiSnips
 To get a simplistic but nice list of snippets while you're editing your [UltiSnips](https://github.com/SirVer/ultisnips) files, put this inside your `~/.ctags`:
 
@@ -757,42 +791,3 @@ let g:tagbar_type_d = {
     \ }
 \ }
 ```
-
-###systemverilog
-
-~/.ctags
-```
---exclude=.svn
-
---langdef=systemverilog --langmap=systemverilog:.v.vg.sv.svh.tv.vinc.f
-
---regex-systemverilog=/^\s*(\b(static|local|virtual|protected)\b)*\s*\bclass\b\s*(\b\w+\b)/\3/c,class/ --regex-systemverilog=/^\s*(\b(static|local|virtual|protected)\b)*\s*\btask\b\s*(\b(static|automatic)\b)?\s*(\w+::)?\s*(\b\w+\b)/\6/t,task/ --regex-systemverilog=/^\s*(\b(static|local|virtual|protected)\b)*\s*\bfunction\b\s*(\b(\w+)\b)?\s*(\w+::)?\s*(\b\w+\b)/\6/f,function/
-
---regex-systemverilog=/^\s*\bmodule\b\s*(\b\w+\b)/\1/m,module/ --regex-systemverilog=/^\s*\bprogram\b\s*(\b\w+\b)/\1/p,program/ --regex-systemverilog=/^\s*\binterface\b\s*(\b\w+\b)/\1/i,interface/ --regex-systemverilog=/^\s*\btypedef\b\s+.*\s+(\b\w+\b)\s*;/\1/e,typedef/ --regex-systemverilog=/^\s*define\b\s*(\w+)/\1/d,define/ --regex-systemverilog=/}\s*(\b\w+\b)\s*;/\1/e,typedef/
-
---regex-systemverilog=/^\s*(\b(static|local|private|rand)\b)*\s*(\b(shortint|int|longint)\b)\s*(\bunsigned\b)?(\s*\[.+\])*\s*(\b\w+\b)/\7/v,variable/ --regex-systemverilog=/^\s*(\b(static|local|private|rand)\b)*\s*(\b(byte|bit|logic|reg|integer|time)\b)(\s*\[.+\])*\s*(\b\w+\b)/\6/v,variable/ --regex-systemverilog=/^\s*(\b(static|local|private)\b)*\s*(\b(real|shortreal|chandle|string|event)\b)(\s*\[.+\])*\s*(\b\w+\b)/\6/v,variable/ --regex-systemverilog=/(\b(input|output|inout)\b)?\s*(\[.+\])*\s*(\b(wire|reg|logic)\b)\s*(\[.+\])*\s*(#(\(.+\)|\S+)\))?\s*(\b\w+\b)/\9/v,variable/ --regex-systemverilog=/(\b(parameter|localparam)\b).+(\b\w+\b)\s*=/\3/a,parameter/
-
---systemverilog-kinds=+ctfmpied
-
-#--languages=systemverilog --languages=systemverilog,C,C++
-```
-~/.vimrc
-```
-
-let g:tagbar_type_systemverilog= {
-    \ 'ctagstype' : 'systemverilog',
-    \ 'kinds'     : [
-        \'c:classes',
-        \'t:tasks',
-        \'f:functions',
-        \'m:modules',
-        \'i:interfaces',
-        \'v:variables',
-        \'d:defines',
-        \'e:typedefs',
-        \'a:parameters' 
-  \]
-\}
-
-```
-Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
