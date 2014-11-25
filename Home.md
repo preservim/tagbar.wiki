@@ -1,6 +1,9 @@
 ## Support for additional filetypes
+
 ### Ada
+
 Needs excuberant-ctags with Ada support: [rtyler/ctags](https://github.com/rtyler/ctags).
+
 ```vim
 let g:tagbar_type_ada = {
     \ 'ctagstype': 'ada',
@@ -29,8 +32,10 @@ let g:tagbar_type_ada = {
 ```
 
 ### ArmAsm
+
 If you installed [alisdair/vim-armasm](https://github.com/alisdair/vim-armasm) for syntax coloring of ARM assembly, add the following to you `.vimrc`:
-```
+
+```vim
 let g:tagbar_type_armasm = {
     \ 'ctagsbin'  : 'ctags',
     \ 'ctagsargs' : '-f- --format=2 --excmd=pattern --fields=nksSa --extra= --sort=no --language-force=asm',
@@ -249,6 +254,7 @@ let g:tagbar_type_groovy = {
 The easier way to get Haskell support is to use [lushtags](https://github.com/bitc/lushtags). However, lushtags does not seem to be able to parse files with do notation (failed parses result in empty an tagbar) and has not been properly updated for a while.
 
 A more reliable alternative is [hasktags](http://hackage.haskell.org/package/hasktags). Add the following to you `.vimrc`.
+
 ```
 let g:tagbar_type_haskell = {
     \ 'ctagsbin'  : 'hasktags',
@@ -385,7 +391,6 @@ let g:tagbar_type_make = {
 \}
 ```
 
-
 ### Markdown
 
 Add the following to your `~/.ctags`:
@@ -457,7 +462,7 @@ let g:tagbar_type_nasl = {
 
 ### obj-c
 
-```
+```vim
 " add a definition for Objective-C to tagbar
 let g:tagbar_type_objc = {
     \ 'ctagstype' : 'ObjectiveC',
@@ -502,7 +507,9 @@ plugin](https://github.com/techlivezheng/tagbar-phpctags) that provides better
 support through a program written in PHP itself.
 
 ### PowerShell
+
 Added to ~/ctags.cnf (On Win7):
+
 ```
 --langdef=powershell
 --langmap=powershell:.ps1.psm1
@@ -510,8 +517,10 @@ Added to ~/ctags.cnf (On Win7):
 --regex-powershell=/^[Ff]ilter[\t ]*([a-zA-Z0-9_-]+)/\1/i,filter/
 --regex-powershell=/^[sS]et-[Aa]lias[\t ]*([a-zA-Z0-9_-]+)/\1/a,alias/
 ```
+
 Add this to _vimrc:
-```
+
+```vim
 let g:tagbar_type_ps1 = {
     \ 'ctagstype' : 'powershell',
     \ 'kinds'     : [
@@ -636,7 +645,7 @@ Put this into ~/.ctags
 
 And this into your .vimrc
 
-```
+```vim
  let g:tagbar_type_rust = {
     \ 'ctagstype' : 'rust',
     \ 'kinds' : [
@@ -688,7 +697,7 @@ let g:tagbar_type_scala = {
 
 ~/.vimrc
 
-```
+```vim
 let g:tagbar_type_systemverilog= {
     \ 'ctagstype' : 'systemverilog',
     \ 'kinds'     : [
@@ -703,7 +712,6 @@ let g:tagbar_type_systemverilog= {
         \'a:parameters'
   \]
 \}
-
 ```
 
 Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
@@ -732,7 +740,7 @@ let g:tagbar_type_snippets = {
 
 Put this in your .vimrc:
 
-```
+```vim
 let g:tagbar_type_vhdl = {
     \ 'ctagstype': 'vhdl',
     \ 'kinds' : [
@@ -789,8 +797,10 @@ Put this in your `~/.ctags`:
 --regex-xslt=/<xsl:variable.*name="(\S+)".*>/\1/v,variable/
 --regex-xslt=/<xsl:template.*name="(\S+)".*>/\1/t,template/
 ```
+
 Put this in your `~/.vimrc`:
-```
+
+```vim
 let g:tagbar_type_xslt = {
   \ 'ctagstype' : 'xslt',
   \ 'kinds' : [
