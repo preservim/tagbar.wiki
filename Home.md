@@ -65,7 +65,7 @@ Add the following to your `~/.ctags`:
 --regex-asciidoc=/^======[ \t]+(.*)/. . . . \1/h/
 --regex-asciidoc=/^=======[ \t]+(.*)/. . . . \1/h/
 --regex-asciidoc=/\[\[([^]]+)\]\]/\1/a/
---regex-asciidoc=/^\.([^ \t].+)\n/\1/t/
+--regex-asciidoc=/^\.([^ \t].+)/\1/t/
 --regex-asciidoc=/image::([^\[]+)/\1/i/
 --regex-asciidoc=/image:([^:][^\[]+)/\1/I/
 --regex-asciidoc=/include::([^\[]+)/\1/n/
