@@ -680,7 +680,7 @@ Add this to `~/.ctags` ([hat tip to Leonard Ehrenfried](http://leonard.io/blog/2
 --regex-scala=/^[ \t]*package[ \t]+([a-zA-Z0-9_.]+)/\1/p,packages/
 ```
 
-...and add this to your `~/.vimrc`:
+...and add this to your `~/.vimrc`, or use [vim-scala](https://github.com/derekwyatt/vim-scala) which includes it:
 
 ``` vim
 let g:tagbar_type_scala = {
