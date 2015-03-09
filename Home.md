@@ -738,6 +738,9 @@ let g:tagbar_type_systemverilog= {
 Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
 
 ### UltiSnips
+
+**Note**: this configuration is now included in current versions of UltiSnips, so no setup is necessary. The examples are left for historical reference.
+
 To get a simplistic but nice list of snippets while you're editing your [UltiSnips](https://github.com/SirVer/ultisnips) files, put this inside your `~/.ctags`:
 
 ```
