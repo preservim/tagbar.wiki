@@ -498,6 +498,18 @@ let g:tagbar_type_objc = {
 \ }
 ```
 
+The above definition requires a build of Exuberant Ctags trunk.  The last official ctags release is now very old, and Objective C support landed after that release.  Recent Debian-based Linux distros package an up-to-date version directly.  Users of OS X or Linux distros without a current ctags can use [Homebrew](http://brew.sh/) or [Linuxbrew](http://brew.sh/linuxbrew/) as needed to install an up-to-date version with Objective C support:
+
+```
+brew install ctags --HEAD
+```
+
+To check whether your ctags supports Objective C, run the following command:
+
+```
+ctags --list-kinds=ObjectiveC
+```
+
 ### PHP
 
 The standard PHP parser provided by ctags is pretty rudimentary and doesn't
