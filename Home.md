@@ -1,5 +1,46 @@
 ## Support for additional filetypes
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Ada](#ada)
+- [ArmAsm](#armasm)
+- [AsciiDoc](#asciidoc)
+- [Clojure](#clojure)
+- [CoffeeScript](#coffeescript)
+- [CSS](#css)
+- [D](#d)
+- [Google Go](#google-go)
+- [Groovy](#groovy)
+- [Haskell](#haskell)
+- [IDL (Interactive Data Language)](#idl-interactive-data-language)
+- [JavaScript](#javascript)
+    - [[jsctags](https://github.com/ramitos/jsctags) (*depends on* [Tern](https://github.com/marijnh/tern_for_vim)) ** Recommended **](#jsctagshttpsgithubcomramitosjsctags-depends-on-ternhttpsgithubcommarijnhtern_for_vim--recommended-)
+    - [Exuberant Ctags (Vanilla)](#exuberant-ctags-vanilla)
+    - [jsctags (doctorjs) [ABANDONED]](#jsctags-doctorjs-abandoned)
+- [Makefile (targets)](#makefile-targets)
+- [Markdown](#markdown)
+- [NASL](#nasl)
+- [obj-c](#obj-c)
+- [PHP](#php)
+- [PowerShell](#powershell)
+- [Puppet](#puppet)
+- [R](#r)
+- [reStructuredText](#restructuredtext)
+- [Ruby](#ruby)
+- [Rust](#rust)
+- [Scala](#scala)
+- [systemverilog](#systemverilog)
+- [TypeScript](#typescript)
+- [UltiSnips](#ultisnips)
+- [VHDL](#vhdl)
+- [Xquery](#xquery)
+- [XSLT](#xslt)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+
 ### Ada
 
 Needs excuberant-ctags with Ada support: [rtyler/ctags](https://github.com/rtyler/ctags).
@@ -747,6 +788,42 @@ let g:tagbar_type_systemverilog= {
 ```
 
 Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
+
+### TypeScript
+
+~/.ctags
+
+```
+--langdef=typescript
+--langmap=typescript:.ts
+--regex-typescript=/^[ \t]*(export)?[ \t]*class[ \t]+([a-zA-Z0-9_]+)/\2/c,classes/
+--regex-typescript=/^[ \t]*(export)?[ \t]*module[ \t]+([a-zA-Z0-9_]+)/\2/n,modules/
+--regex-typescript=/^[ \t]*(export)?[ \t]*function[ \t]+([a-zA-Z0-9_]+)/\2/f,functions/
+--regex-typescript=/^[ \t]*export[ \t]+var[ \t]+([a-zA-Z0-9_]+)/\1/v,variables/
+--regex-typescript=/^[ \t]*var[ \t]+([a-zA-Z0-9_]+)[ \t]*=[ \t]*function[ \t]*\(\)/\1/v,varlambdas/
+--regex-typescript=/^[ \t]*(export)?[ \t]*(public|private)[ \t]+(static)?[ \t]*([a-zA-Z0-9_]+)/\4/m,members/
+--regex-typescript=/^[ \t]*(export)?[ \t]*interface[ \t]+([a-zA-Z0-9_]+)/\2/i,interfaces/
+--regex-typescript=/^[ \t]*(export)?[ \t]*enum[ \t]+([a-zA-Z0-9_]+)/\2/e,enums/
+--regex-typescript=/^[ \t]*import[ \t]+([a-zA-Z0-9_]+)/\1/I,imports/
+```
+
+~/.vimrc
+
+```
+let g:tagbar_type_typescript = {
+  \ 'ctagstype': 'typescript',
+  \ 'kinds': [
+    \ 'c:classes',
+    \ 'n:modules',
+    \ 'f:functions',
+    \ 'v:variables',
+    \ 'v:varlambdas',
+    \ 'm:members',
+    \ 'i:interfaces',
+    \ 'e:enums',
+  \ ]
+\ }
+```
 
 ### UltiSnips
 
