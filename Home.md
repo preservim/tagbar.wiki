@@ -384,6 +384,9 @@ The simplest option of all, just append the following code to your `~/.ctags` fi
 --regex-JavaScript=/([^= ]+)[ \t]*=[ \t]*"[^"]*"/\1/s,string/
 ```
 
+##### Possibly better Javascript RegExs
+    https://github.com/winstonwolff/ctags-javascript-coffeescript
+
 ##### jsctags (doctorjs) [ABANDONED]
 [jsctags](https://github.com/mozilla/doctorjs) has much better support for JavaScript than standard Exuberant Ctags and is itself written in JavaScript. Tagbar already includes support for jsctags, so if your `jsctags` executable is in your `$PATH` it should just work. If it is not in your `$PATH` you have to copy this into your `~/.vimrc` and adjust the path accordingly:
 
