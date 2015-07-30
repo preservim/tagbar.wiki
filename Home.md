@@ -209,7 +209,7 @@ let g:tagbar_type_css = {
 
 ### D
 
-Proper D support is provided by the [Dscanner](https://github.com/Hackerpilot/Dscanner) project.
+Proper D support is provided by the [Dscanner](https://github.com/Hackerpilot/Dscanner) project. Note that the version of Dscanner must be 0.2.0-beta2+.
 Add the following to your .vimrc:
 
 ``` vim
