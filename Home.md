@@ -524,9 +524,13 @@ Add the following to your `~/.ctags`:
 ```
 --langdef=nasl
 --langmap=nasl:.inc
---regex-nasl=/^[ \t]*function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/f,function/
---regex-nasl=/^([_a-zA-Z][_a-zA-Z0-9]*)[ \t]*=/\1/v,variable/
---regex-nasl=/^global_var ([_a-zA-Z][_a-zA-Z0-9]*)/\1/g,global/
+--regex-nasl=/^[ \t](?!public|private)*function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/f,function/
+--regex-nasl=/^[ \t]*private function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/r,private function/
+--regex-nasl=/^[ \t]*public function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/u,public function/
+--regex-nasl=/^(var)? ?([_a-zA-Z][_a-zA-Z0-9]*)[ \t]*=/\1/v,variable/
+--regex-nasl=/^[ \t]*global_var ([_a-zA-Z][_a-zA-Z0-9]*)/\1/g,global/
+--regex-nasl=/^namespace ([_a-zA-Z][_a-zA-Z0-9]*)/\1/n,namespace/
+--regex-nasl=/^[ \t]*object ([_a-zA-Z][_a-zA-Z0-9]*)/\1/o,object/
 ```
 
 ... and the following in `vimrc`:
@@ -535,9 +539,12 @@ Add the following to your `~/.ctags`:
 let g:tagbar_type_nasl = {
     \ 'ctagstype' : 'nasl',
     \ 'kinds'     : [
-        \ 'f:function',
-        \ 'v:variables',
-        \ 'g:globals',
+      \ 'f:function',
+      \ 'u:public function',
+      \ 'r:private function',
+      \ 'v:variables',
+      \ 'n:namespace',
+      \ 'g:globals',
     \ ]
 \ }
 ```
