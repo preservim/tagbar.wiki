@@ -524,7 +524,7 @@ Add the following to your `~/.ctags`:
 ```
 --langdef=nasl
 --langmap=nasl:.inc
---regex-nasl=/^[ \t](?!public|private)*function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/f,function/
+--regex-nasl=/^[ \t]*function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/f,function/
 --regex-nasl=/^[ \t]*private function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/r,private function/
 --regex-nasl=/^[ \t]*public function[ \t]+([_a-zA-Z][_a-zA-Z0-9]*)/\1/u,public function/
 --regex-nasl=/^(var)? ?([_a-zA-Z][_a-zA-Z0-9]*)[ \t]*=/\1/v,variable/
