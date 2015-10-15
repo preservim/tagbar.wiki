@@ -12,6 +12,7 @@
 - [CSS](#css)
 - [D](#d)
 - [Google Go](#google-go)
+- [Gradle](#gradle)
 - [Groovy](#groovy)
 - [Haskell](#haskell)
 - [IDL (Interactive Data Language)](#idl-interactive-data-language)
@@ -296,6 +297,10 @@ let g:tagbar_type_go = {
 \}
 ```
 
+### Gradle
+
+[Gradle](http://gradle.org/) support is provided by [vim-gradle](https://bitbucket.org/sw-samuraj/vim-gradle) plugin. No configuration is necessary, just installation of plugin itself.
+
 ### Groovy
 
 The following Groovy configuration was provided by [Siddhartha Kasivajhula](https://github.com/countvajhula) based on [this TagList setup](http://www.objectpartners.com/2012/02/21/using-vim-as-your-grails-ide-part-1-navigating-your-project/).
@@ -327,6 +332,8 @@ let g:tagbar_type_groovy = {
     \ ]
 \ }
 ```
+
+Alternatively, you can use [vim-gradle](https://bitbucket.org/sw-samuraj/vim-gradle) plugin, which provides *Groovy* support for *Ctags* and *Tagbar* with no need to configure your `~/.vimrc` and `~/.ctags` files.
 
 ### Haskell
 
