@@ -36,7 +36,9 @@
 - [TypeScript](#typescript)
 - [UltiSnips](#ultisnips)
 - [VHDL](#vhdl)
+- [WSDL](#wsdl)
 - [Xquery](#xquery)
+- [XSD](#xsd)
 - [XSLT](#xslt)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -930,6 +932,37 @@ let g:tagbar_type_vhdl = {
 \}
 ```
 
+### WSDL
+
+Put this in your `~/.ctags`:
+
+```
+--langdef=WSDL
+--langmap=WSDL:.wsdl
+--regex-WSDL=/^.*xmlns:([a-z]+)=/\1/n,namespace/
+--regex-WSDL=/^\s*<.*:message.*name="([A-Za-z0-9_-]+)"/\1/m,message/
+--regex-WSDL=/^\s*<.*:portType.*name="([A-Za-z0-9_-]+)"/\1/p,portType/
+--regex-WSDL=/^\s*<.*:operation.*name="([A-Za-z0-9_-]+)"/\1/o,operation/
+--regex-WSDL=/^\s*<.*:binding.*name="([A-Za-z0-9_-]+)"/\1/b,binding/
+--regex-WSDL=/^\s*<.*:service.*name="([A-Za-z0-9_-]+)"/\1/s,service/
+```
+
+Put this in your `~/.vimrc`:
+
+```vim
+let g:tagbar_type_xml = {
+    \ 'ctagstype' : 'WSDL',
+    \ 'kinds'     : [
+        \ 'n:namespaces',
+        \ 'm:messages',
+        \ 'p:portType',
+        \ 'o:operations',
+        \ 'b:bindings',
+        \ 's:service'
+    \ ]
+\ }
+```
+
 ### Xquery
 
 Put this in your `~/.ctags`:
@@ -951,6 +984,31 @@ let g:tagbar_type_xquery = {
         \ 'f:function',
         \ 'v:variable',
         \ 'm:module',
+    \ ]
+\ }
+```
+
+### XSD
+
+Put this in your `~/.ctags`:
+
+```
+--langdef=XSD
+--langmap=XSD:.xsd
+--regex-XSD=/^\s*<.*element.+name=["']([a-zA-Z0-9_-]+)["']/\1/e,element/
+--regex-XSD=/^\s*<.*complexType.+name=["']([a-zA-Z0-9_-]+)["']/\1/c,complexType/
+--regex-XSD=/^\s*<.*simpleType.+name=["']([a-zA-Z0-9_-]+)["']/\1/s,simpleType/
+```
+
+Put this in your `~/.vimrc`:
+
+```vim
+let g:tagbar_type_xsd = {
+    \ 'ctagstype' : 'XSD',
+    \ 'kinds'     : [
+        \ 'e:elements',
+        \ 'c:complexTypes',
+        \ 's:simpleTypes'
     \ ]
 \ }
 ```
