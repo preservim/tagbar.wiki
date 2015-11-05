@@ -11,6 +11,7 @@
 - [CoffeeScript](#coffeescript)
 - [CSS](#css)
 - [D](#d)
+- [Elixir](#elixir)
 - [Google Go](#google-go)
 - [Gradle](#gradle)
 - [Groovy](#groovy)
@@ -277,6 +278,29 @@ let g:tagbar_type_d = {
         \ 'struct'    : 's',
         \ 'union'     : 'u'
     \ }
+\ }
+```
+
+### Elixir
+
+Use https://github.com/mmorearty/elixir-ctags. Append to `~/.vimrc`:
+
+``` vim
+let g:tagbar_type_elixir = {
+    \ 'ctagstype' : 'elixir',
+    \ 'kinds' : [
+        \ 'f:functions',
+        \ 'functions:functions',
+        \ 'c:callbacks',
+        \ 'd:delegates',
+        \ 'e:exceptions',
+        \ 'i:implementations',
+        \ 'a:macros',
+        \ 'o:operators',
+        \ 'm:modules',
+        \ 'p:protocols',
+        \ 'r:records'
+    \ ]
 \ }
 ```
 
