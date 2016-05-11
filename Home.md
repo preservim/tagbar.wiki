@@ -76,21 +76,46 @@ let g:tagbar_type_ada = {
     \}
 ```
 
+### Ansible
+
+Put this into ~/.ctags
+
+```
+--langdef=ansible
+--langmap=ansible:.yml
+--regex-ansible=/^\s*- name:(.*)/\1/t,task/
+```
+
+And this into your .vimrc
+
+```vim
+ let g:tagbar_type_rust = {
+    \ 'ctagstype' : 'rust',
+    \ 'kinds' : [
+        \'T:types,type definitions',
+        \'f:functions,function definitions',
+        \'g:enum,enumeration names',
+        \'s:structure names',
+        \'m:modules,module names',
+        \'c:consts,static constants',
+        \'t:traits,traits',
+        \'i:impls,trait implementations',
+    \]
+    \}
+```
+
 ### ArmAsm
 
 If you installed [alisdair/vim-armasm](https://github.com/alisdair/vim-armasm) for syntax coloring of ARM assembly, add the following to you `.vimrc`:
 
 ```vim
-let g:tagbar_type_armasm = {
-    \ 'ctagsbin'  : 'ctags',
-    \ 'ctagsargs' : '-f- --format=2 --excmd=pattern --fields=nksSa --extra= --sort=no --language-force=asm',
-    \ 'kinds' : [
-        \ 'm:macros:0:1',
-        \ 't:types:0:1',
-        \ 'd:defines:0:1',
-        \ 'l:labels:0:1'
-    \ ]
-\}
+let g:tagbar_type_ansible = {
+	\ 'ctagstype' : 'ansible',
+	\ 'kinds' : [
+		\ 't:tasks'
+	\ ],
+	\ 'sort' : 0
+\ }
 ```
 
 ### AsciiDoc
