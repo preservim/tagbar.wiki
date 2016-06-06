@@ -5,6 +5,7 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Ada](#ada)
+- [Ansible](#ansible)
 - [ArmAsm](#armasm)
 - [AsciiDoc](#asciidoc)
 - [Clojure](#clojure)
@@ -18,8 +19,9 @@
 - [Haskell](#haskell)
 - [IDL (Interactive Data Language)](#idl-interactive-data-language)
 - [JavaScript](#javascript)
-    - [[jsctags](https://github.com/ramitos/jsctags) (*depends on* [Tern](https://github.com/marijnh/tern_for_vim)) ** Recommended **](#jsctagshttpsgithubcomramitosjsctags-depends-on-ternhttpsgithubcommarijnhtern_for_vim--recommended-)
+    - [jsctags (*depends on* Tern) ** Recommended **](#jsctags-depends-on-tern--recommended-)
     - [Exuberant Ctags (Vanilla)](#exuberant-ctags-vanilla)
+    - [Possibly better Javascript RegExs](#possibly-better-javascript-regexs)
     - [jsctags (doctorjs) [ABANDONED]](#jsctags-doctorjs-abandoned)
 - [Makefile (targets)](#makefile-targets)
 - [Markdown](#markdown)
