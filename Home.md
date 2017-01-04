@@ -583,6 +583,8 @@ let g:tagbar_type_markdown = {
 \ }
 ```
 
+Alternatively, you can use [tagbar-markdown](/lvht/tagbar-markdown) to show markdown section title. You can also use the `:MDAgenda` to generate the markdown agenda and put into current line.
+
 ### NASL
 
 Add the following to your `~/.ctags`:
