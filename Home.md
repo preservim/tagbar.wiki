@@ -396,9 +396,9 @@ Alternatively, you can use [vim-gradle](https://bitbucket.org/sw-samuraj/vim-gra
 
 ### Haskell
 
-The easier way to get Haskell support is to use [lushtags](https://github.com/bitc/lushtags). However, lushtags does not seem to be able to parse files with do notation (failed parses result in empty an tagbar) and has not been properly updated for a while.
+The easier way to get Haskell support is to use [lushtags](https://github.com/bitc/lushtags). However, lushtags does not seem to be able to parse files with do notation (failed parses result in an empty tagbar) and has not been properly updated for a while.
 
-A more reliable alternative is [hasktags](http://hackage.haskell.org/package/hasktags). Add the following to you `.vimrc`.
+A more reliable alternative is [hasktags](http://hackage.haskell.org/package/hasktags). Add the following to your `.vimrc`.
 
 ```
 let g:tagbar_type_haskell = {
