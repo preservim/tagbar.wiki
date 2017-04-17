@@ -472,7 +472,7 @@ It works as expected and thanks to Tern, it recognizes the return value of funct
 - Follow the install instruction from `ramitos/jsctags`.
 
 
-##### Exuberant Ctags (Vanilla)
+3
 The simplest option of all, just append the following code to your `~/.ctags` file. Use this method only when viewing older simple JavaScript files, as scopes and the modern way of JavaScript development is not supported.
 
 ```
@@ -907,6 +907,31 @@ let g:tagbar_type_systemverilog= {
 Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemverilog/ctags-systemverilog
 
 ### TypeScript
+
+Install tstags from https://github.com/Perlence/tstags `npm install --global git+https://github.com/Perlence/tstags.git`
+
+```vim
+let g:tagbar_type_typescript = {                                                  
+  \ 'ctagsbin' : 'tstags',                                                        
+  \ 'ctagsargs' : '-f-',                                                           
+  \ 'kinds': [                                                                     
+    \ 'e:enums:0:1',                                                               
+    \ 'f:function:0:1',                                                            
+    \ 't:typealias:0:1',                                                           
+    \ 'M:Module:0:1',                                                              
+    \ 'I:import:0:1',                                                              
+    \ 'i:interface:0:1',                                                           
+    \ 'C:class:0:1',                                                               
+    \ 'm:method:0:1',                                                              
+    \ 'p:property:0:1',                                                            
+    \ 'v:variable:0:1',                                                            
+    \ 'c:const:0:1',                                                              
+  \ ],                                                                            
+  \ 'sort' : 0                                                                    
+\ }                                                                               
+```
+
+##### Exuberant Ctags (Vanilla)
 
 ~/.ctags
 
