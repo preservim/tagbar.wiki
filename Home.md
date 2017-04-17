@@ -908,7 +908,13 @@ Note: ~/.ctags is referred from https://verificationacademy.com/forums/systemver
 
 ### TypeScript
 
-Install tstags from https://github.com/Perlence/tstags `npm install --global git+https://github.com/Perlence/tstags.git`
+Install tstags from https://github.com/Perlence/tstags 
+
+```bash
+npm install --global git+https://github.com/Perlence/tstags.git
+```
+
+~/.vimrc
 
 ```vim
 let g:tagbar_type_typescript = {                                                  
