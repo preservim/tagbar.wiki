@@ -222,7 +222,7 @@ And put this into your `~/.ctags`:
 
 ### CSS
 
-CSS support requires the use of a [patched CTags installation](https://github.com/fishman/ctags), and the following `vimrc` configuration:
+CSS support requires the use of [Universal Ctags](https://github.com/universal-ctags/ctags), a more up-to-date and maintained ctags, and the following `vimrc` configuration:
 
 ```vim
 let g:tagbar_type_css = {
@@ -465,7 +465,7 @@ let g:tagbar_type_idlang = {
 
 There are two valid options to generate an Exuberant Ctags file.
 
-##### [jsctags](https://github.com/ramitos/jsctags) (*depends on* [Tern](https://github.com/marijnh/tern_for_vim)) ** Recommended **
+##### [jsctags](https://github.com/ramitos/jsctags) (*depends on* [Tern](https://github.com/ternjs/tern_for_vim)) ** Recommended **
 It works as expected and thanks to Tern, it recognizes the return value of functions and variable types, which comes extremely handy in a loosely-typed language. `jsctags`, by default, outputs a JSON file, but with the `-f` flag, the resulting file is ctags-compatible.
 
 - Install `tern_for_vim` using the pathogen, neobundle, vundle, etc.
@@ -473,7 +473,7 @@ It works as expected and thanks to Tern, it recognizes the return value of funct
 - Follow the install instruction from `ramitos/jsctags`.
 
 
-3
+##### Ctags Regex
 The simplest option of all, just append the following code to your `~/.ctags` file. Use this method only when viewing older simple JavaScript files, as scopes and the modern way of JavaScript development is not supported.
 
 ```
@@ -493,32 +493,6 @@ The simplest option of all, just append the following code to your `~/.ctags` fi
 ##### Possibly better Javascript RegExs
 <https://github.com/winstonwolff/ctags-javascript-coffeescript>
 
-##### jsctags (doctorjs) [ABANDONED]
-[jsctags](https://github.com/mozilla/doctorjs) has much better support for JavaScript than standard Exuberant Ctags and is itself written in JavaScript. Tagbar already includes support for jsctags, so if your `jsctags` executable is in your `$PATH` it should just work. If it is not in your `$PATH` you have to copy this into your `~/.vimrc` and adjust the path accordingly:
-
-``` vim
-let g:tagbar_type_javascript = {
-    \ 'ctagsbin' : '/path/to/jsctags'
-\ }
-```
-
-Note that currently there is a bug in jsctags that will cause all tags to be reported as top-level tags instead of in their proper scopes (see here for progress on the bug: <https://github.com/mozilla/doctorjs/issues/5>).
-
-In order to get **proper support for scopes** you can check out an older, working version by doing this in a git clone of jsctags (note: this only works with node 0.4x):
-
-```
-git checkout 1062dd31625cc002261f15e68af77eedd63a56f6
-git submodule update --init --recursive
-sudo make install
-```
-
-For newer node versions you probably also need to apply [this patch](https://github.com/mozilla/doctorjs/pull/54), or you can try [this fork](https://github.com/faceleg/doctorjs) that already has support for newer nodes.
-For either one, you must install Narcissus too.
-
-```
-git submodule update --init --recursive
-sudo make install
-```
 
 
 ### Makefile (targets)
@@ -780,7 +754,7 @@ let g:tagbar_type_rst = {
 
 ### Ruby
 
-The ctags fork at <https://github.com/fishman/ctags> provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
+Using [Universal Ctags](https://github.com/universal-ctags/ctags) provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
 
 ``` vim
 let g:tagbar_type_ruby = {
