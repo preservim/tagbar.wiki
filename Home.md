@@ -23,6 +23,7 @@
     - [Exuberant Ctags (Vanilla)](#exuberant-ctags-vanilla)
     - [Possibly better Javascript RegExs](#possibly-better-javascript-regexs)
     - [jsctags (doctorjs) [ABANDONED]](#jsctags-doctorjs-abandoned)
+    - [esctags](https://github.com/hushicai/esctags)
 - [Makefile (targets)](#makefile-targets)
 - [Markdown](#markdown)
 - [NASL](#nasl)
