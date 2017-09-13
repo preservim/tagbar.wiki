@@ -800,7 +800,7 @@ And this into your .vimrc
         \'s:structure names',
         \'m:modules,module names',
         \'c:consts,static constants',
-        \'t:traits,traits',
+        \'t:traits',
         \'i:impls,trait implementations',
     \]
     \}
