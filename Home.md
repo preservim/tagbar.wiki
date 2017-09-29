@@ -8,6 +8,7 @@
 - [Ansible](#ansible)
 - [ArmAsm](#armasm)
 - [AsciiDoc](#asciidoc)
+- [Bib](#bib)
 - [Clojure](#clojure)
 - [CoffeeScript](#coffeescript)
 - [CSS](#css)
@@ -170,6 +171,56 @@ Table of Contents
 . . Section C
 . Chapter B
 ```
+
+### Bib
+
+`~/.ctags`
+```
+--langdef=bib
+--langmap=bib:.bib
+--regex-bib=/^@article\{([^,]*)/\1/a,article/i
+--regex-bib=/^@book\{([^,]*)/\1/b,book/i
+--regex-bib=/^@booklet\{([^,]*)/\1/L,booklet/i
+--regex-bib=/^@conference\{([^,]*)/\1/c,conference/i
+--regex-bib=/^@inbook\{([^,]*)/\1/B,inbook/i
+--regex-bib=/^@incollection\{([^,]*)/\1/C,incollection/i
+--regex-bib=/^@inproceedings\{([^,]*)/\1/P,inproceedings/i
+--regex-bib=/^@manual\{([^,]*)/\1/m,manual/i
+--regex-bib=/^@mastersthesis\{([^,]*)/\1/T,mastersthesis/i
+--regex-bib=/^@misc\{([^,]*)/\1/M,misc/i
+--regex-bib=/^@phdthesis\{([^,]*)/\1/t,phdthesis/i
+--regex-bib=/^@proceedings\{([^,]*)/\1/p,proceedings/i
+--regex-bib=/^@techreport\{([^,]*)/\1/r,techreport/i
+--regex-bib=/^@unpublished\{([^,]*)/\1/u,unpublished/i
+```
+`$MYVIMRC`:
+```viml
+let g:tagbar_type_bib = {
+    \ 'ctagstype' : 'bib',
+    \ 'kinds'     : [
+        \ 'a:Articles',
+        \ 'b:Books',
+        \ 'L:Booklets',
+        \ 'c:Conferences',
+        \ 'B:Inbook',
+        \ 'C:Incollection',
+        \ 'P:Inproceedings',
+        \ 'm:Manuals',
+        \ 'T:Masterstheses',
+        \ 'M:Misc',
+        \ 't:Phdtheses',
+        \ 'p:Proceedings',
+        \ 'r:Techreports',
+        \ 'u:Unpublished',
+    \ ]
+\ }
+```
+Document types taken from https://en.wikipedia.org/wiki/BibTeX#Bibliographic_information_file.
+
+The documentation of the newer [`biblatex`](http://mirrors.ctan.org/macros/latex/contrib/biblatex/doc/biblatex.pdf) package contains a different list: `article`, `book`, `booklet`, `collection`, `manual`, `misc`, `online`, `patent`, `periodical` `proceedings`, `reference`, `report`, `set`, `thesis`, `unpublished`, `xdata`. Additionally following variants are given
+- multi-volume: `mvbook`, `mvcollection`, `mvproceedings`, `mvreference`
+- within: `inbook`, `bookinbook`, `incollection`, `inproceedings`, `inreference`
+- supplements: `suppbook`, `suppcollection`, `suppperiodical`
 
 ### Clojure
 
