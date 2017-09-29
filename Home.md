@@ -217,7 +217,7 @@ let g:tagbar_type_bib = {
 ```
 Document types taken from https://en.wikipedia.org/wiki/BibTeX#Bibliographic_information_file.
 
-The documentation of the newer [`biblatex`](http://mirrors.ctan.org/macros/latex/contrib/biblatex/doc/biblatex.pdf) package contains a different list: `article`, `book`, `booklet`, `collection`, `manual`, `misc`, `online`, `patent`, `periodical` `proceedings`, `reference`, `report`, `set`, `thesis`, `unpublished`, `xdata`. Additionally following variants are given
+The documentation of the newer [`biblatex`](http://mirrors.ctan.org/macros/latex/contrib/biblatex/doc/biblatex.pdf) package contains a different list: `article`, `book`, `booklet`, `collection`, `manual`, `misc`, `online`, `patent`, `periodical`, `proceedings`, `reference`, `report`, `set`, `thesis`, `unpublished`, `xdata`. Additionally following variants are given
 - multi-volume: `mvbook`, `mvcollection`, `mvproceedings`, `mvreference`
 - within: `inbook`, `bookinbook`, `incollection`, `inproceedings`, `inreference`
 - supplements: `suppbook`, `suppcollection`, `suppperiodical`
