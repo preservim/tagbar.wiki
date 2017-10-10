@@ -27,6 +27,7 @@
     - [esctags](https://github.com/hushicai/esctags)
 - [Makefile (targets)](#makefile-targets)
 - [Markdown](#markdown)
+- [MediaWiki] (#mediawiki)
 - [NASL](#nasl)
 - [obj-c](#obj-c)
 - [PHP](#php)
@@ -611,6 +612,33 @@ let g:tagbar_type_markdown = {
 ```
 
 Alternatively, you can use [tagbar-markdown](/lvht/tagbar-markdown) to show markdown section title. You can also use the `:MDAgenda` to generate the markdown agenda and put into current line.
+
+### MediaWiki
+
+Put this into ~/.ctags
+
+```
+--langdef=MediaWiki
+--langmap=MediaWiki:.mw
+--regex-MediaWiki=/^==[ \t]+(.*)[ \t]+==/\1/c,chapters/
+--regex-MediaWiki=/^===[ \t]+(.*)[ \t]+===/\1/s,sections/
+--regex-MediaWiki=/^====[ \t]+(.*)[ \t]+====/\1/u,subsections/
+--regex-MediaWiki=/^=====[ \t]+(.*)[ \t]+=====/\1/b,subsubsections/
+```
+
+And this into your .vimrc
+
+```vim
+ let g:tagbar_type_mediawiki = {
+    \ 'ctagstype' : 'mediawiki',
+    \ 'kinds' : [
+        \'h:chapters',
+        \'s:sections',
+        \'u:subsections',
+        \'b:subsubsections',
+    \]
+    \}
+```
 
 ### NASL
 
