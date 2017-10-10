@@ -27,7 +27,7 @@
     - [esctags](https://github.com/hushicai/esctags)
 - [Makefile (targets)](#makefile-targets)
 - [Markdown](#markdown)
-- [MediaWiki] (#mediawiki)
+- [MediaWiki](#mediawiki)
 - [NASL](#nasl)
 - [obj-c](#obj-c)
 - [PHP](#php)
