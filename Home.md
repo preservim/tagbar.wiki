@@ -849,6 +849,27 @@ let g:tagbar_type_ruby = {
 \ }
 ```
 
+Using [ripper-tags](https://github.com/tmm1/ripper-tags) provides faster and more accurate support for Ruby. A working configuration of tagbar for this is the following. The kinds order follows the one as recommended in the [ruby style
+guide for classes](https://github.com/bbatsov/ruby-style-guide#classes--modules) (apart from the aliases). If you want a different order, you will have to change that.
+
+``` vim
+if executable('ripper-tags')
+  let g:tagbar_type_ruby = {
+      \ 'kinds'      : ['m:modules',
+                      \ 'c:classes',
+                      \ 'C:constants',
+                      \ 'F:singleton methods',
+                      \ 'f:methods',
+                      \ 'a:aliases'],
+      \ 'kind2scope' : { 'c' : 'class',
+                       \ 'm' : 'class' },
+      \ 'scope2kind' : { 'class' : 'c' },
+      \ 'ctagsbin'   : 'ripper-tags',
+      \ 'ctagsargs'  : ['-f', '-']
+      \ }
+endif
+```
+
 ### Rust
 
 Put this into ~/.ctags
