@@ -25,6 +25,7 @@
     - [Possibly better Javascript RegExs](#possibly-better-javascript-regexs)
     - [jsctags (doctorjs) [ABANDONED]](#jsctags-doctorjs-abandoned)
     - [esctags](https://github.com/hushicai/esctags)
+- [Julia](#julia)
 - [Makefile (targets)](#makefile-targets)
 - [Markdown](#markdown)
 - [MediaWiki](#mediawiki)
