@@ -31,6 +31,7 @@
 - [MediaWiki](#mediawiki)
 - [NASL](#nasl)
 - [obj-c](#obj-c)
+- [Perl](#perl)
 - [PHP](#php)
 - [PowerShell](#powershell)
 - [Puppet](#puppet)
@@ -748,6 +749,13 @@ To check whether your ctags supports Objective C, run the following command:
 ```
 ctags --list-kinds=ObjectiveC
 ```
+
+### Perl
+
+To add support for Perl, please follow the instructions in this project and elaborate on it.
+[Extended Rules to support Modern Perl in Exuberant Ctags](https://github.com/kberov/ctags)
+See also [Perl::Tags](https://metacpan.org/pod/Perl::Tags),
+["Vim and custom tagging"](https://stackoverflow.com/questions/979359)
 
 ### PHP
 
