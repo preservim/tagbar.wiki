@@ -14,6 +14,7 @@
 - [CSS](#css)
 - [D](#d)
 - [Elixir](#elixir)
+- [Fountain](#fountain)
 - [Google Go](#google-go)
 - [Gradle](#gradle)
 - [Groovy](#groovy)
@@ -382,6 +383,30 @@ let g:tagbar_type_elixir = {
         \ 't:tests'
     \ ]
 \ }
+```
+
+### Fountain
+
+Add this to `~/.ctags`:
+
+```
+--langdef=fountain
+--langmap=fountain:.fountain
+--regex-fountain=/(((INT|E(S|X)T|INT\.?\/EXT|I\.?\/E)\.? .*)|ESTABLISHING|\.[A-Z]+[A-Z ]*)/\1/h,heading/
+--regex-fountain=/^#( ?)([^#]+)/\2/s,section/
+```
+
+And add this to `~/.vimrc`:
+
+``` vim
+let g:tagbar_type_fountain = {
+    \ 'ctagstype': 'fountain',
+    \ 'kinds': [
+      \ 'h:headings',
+      \ 's:sections',
+    \ ],
+    \ 'sort': 0,
+    \}
 ```
 
 ### Google Go
