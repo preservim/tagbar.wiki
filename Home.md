@@ -26,6 +26,7 @@
     - [Possibly better Javascript RegExs](#possibly-better-javascript-regexs)
     - [jsctags (doctorjs) [ABANDONED]](#jsctags-doctorjs-abandoned)
     - [esctags](https://github.com/hushicai/esctags)
+    - [RomainL's Javascript RegExs](https://raw.githubusercontent.com/romainl/ctags-patterns-for-javascript/master/.ctags)
 - [Julia](#julia)
 - [Makefile (targets)](#makefile-targets)
 - [Markdown](#markdown)
@@ -572,6 +573,31 @@ The simplest option of all, just append the following code to your `~/.ctags` fi
 
 ##### Possibly better Javascript RegExs
 <https://github.com/winstonwolff/ctags-javascript-coffeescript>
+
+##### RomainL's Javascript RegExs
+Copy this to your ~/.ctags : https://raw.githubusercontent.com/romainl/ctags-patterns-for-javascript/master/.ctags
+
+
+Add this to your vimrc : 
+
+```vim
+let g:tagbar_type_javascript = {
+      \ 'ctagstype': 'javascript',
+      \ 'kinds': [
+      \ 'A:arrays',
+      \ 'P:properties',
+      \ 'T:tags',
+      \ 'O:objects',
+      \ 'G:generator functions',
+      \ 'F:functions',
+      \ 'C:constructors/classes',
+      \ 'M:methods',
+      \ 'V:variables',
+      \ 'I:imports',
+      \ 'E:exports',
+      \ 'S:styled components'
+      \ ]}
+```
 
 
 ### Julia
