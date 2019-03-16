@@ -364,32 +364,35 @@ let g:tagbar_type_d = {
 
 ### Elixir
 
-Use https://github.com/mmorearty/elixir-ctags. Append to `~/.vimrc`:
+Elixir is best supported by [Universal Ctags](https://github.com/universal-ctags/ctags), a more up-to-date and maintained ctags, and the following `vimrc` configuration:
 
 ``` vim
 let g:tagbar_type_elixir = {
     \ 'ctagstype' : 'elixir',
     \ 'kinds' : [
-        \ 'f:functions',
-        \ 'functions:functions',
-        \ 'c:callbacks',
-        \ 'd:delegates',
-        \ 'e:exceptions',
-        \ 'i:implementations',
-        \ 'a:macros',
-        \ 'o:operators',
-        \ 'm:modules',
         \ 'p:protocols',
-        \ 'r:records',
-        \ 't:tests'
+        \ 'm:modules',
+        \ 'e:exceptions',
+        \ 'y:types',
+        \ 'd:delegates',
+        \ 'f:functions',
+        \ 'c:callbacks',
+        \ 'a:macros',
+        \ 't:tests',
+        \ 'i:implementations',
+        \ 'o:operators',
+        \ 'r:records'
     \ ],
     \ 'sro' : '.',
     \ 'kind2scope' : {
+        \ 'p' : 'protocol',
         \ 'm' : 'module'
     \ },
     \ 'scope2kind' : {
+        \ 'protocol' : 'p',
         \ 'module' : 'm'
-    \ }
+    \ },
+    \ 'sort' : 0
 \ }
 ```
 
