@@ -33,6 +33,7 @@
 - [Markdown](#markdown)
 - [MediaWiki](#mediawiki)
 - [NASL](#nasl)
+- [Nim](#nim)
 - [obj-c](#obj-c)
 - [Perl](#perl)
 - [PHP](#php)
@@ -795,6 +796,45 @@ let g:tagbar_type_nasl = {
       \ 'g:globals',
     \ ]
 \ }
+```
+
+### Nim
+
+Add this to your `~/.ctags`:
+
+```
+--langdef=nim
+--langmap=nim:.nim
+--regex-nim=/(\w+)\*?\s*=\s*object/\1/c,class/
+--regex-nim=/(\w+)\*?\s*=\s*enum/\1/e,enum/
+--regex-nim=/(\w+)\*?\s*=\s*tuple/\1/t,tuple/
+--regex-nim=/(\w+)\*?\s*=\s*range/\1/r,subrange/
+--regex-nim=/(\w+)\*?\s*=\s*proc/\1/P,proctype/
+--regex-nim=/proc\s+(\w+)/\1/p,procedure/
+--regex-nim=/method\s+(\w+)/\1/m,method/
+--regex-nim=/proc\s+`([^`]+)`/\1/o,operator/
+--regex-nim=/template\s+(\w+)/\1/T,template/
+--regex-nim=/macro\s+(\w+)/\1/M,macro/
+```
+
+And this to your `.vimrc`:
+
+```vim
+let g:tagbar_type_nim = {
+    \ 'ctagstype': 'nim',
+    \ 'kinds' : [
+        \'c:classes',
+        \'e:enums',
+        \'t:tuples',
+        \'r:subranges',
+        \'P:proctypes',
+        \'p:procedures',
+        \'m:methods',
+        \'o:operators',
+        \'T:templates',
+        \'M:macros'
+    \ ]
+\}
 ```
 
 ### obj-c
