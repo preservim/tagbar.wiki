@@ -1467,6 +1467,44 @@ let g:tagbar_type_xslt = {
 \}
 ```
 
+### Yaml
+
+
+
+Add the following to your `~/.ctags` or `~/.ctags.d/yaml.ctags`:
+
+```
+--langmap=yaml:.yml.yaml
+--kinddef-yaml=s,section,sections
+--kinddef-yaml=e,entry,entries
+--regex-yaml=/^([a-zA-Z0-9_\/-]+):/\1/s/{scope=set}
+--regex-yaml=/^ *- (name: .*)$/\1/e/{scope=ref}
+```
+
+If `Yaml` isn't in the output of `ctags --list-languages`, also add `--langdef=yaml` 
+
+... and the following in `vimrc`:
+
+``` vim
+let g:tagbar_type_yaml = {
+    \ 'ctagstype' : 'yaml',
+    \ 'kinds' : [
+        \ 'a:anchors',
+        \ 's:section',
+        \ 'e:entry'
+    \ ],
+  \ 'sro' : '.',
+    \ 'scope2kind': {
+      \ 'section': 's',
+      \ 'entry': 'e'
+    \ },
+    \ 'kind2scope': {
+      \ 's': 'section',
+      \ 'e': 'entry'
+    \ },
+    \ 'sort' : 0
+    \ }
+```
 ### Zig
 
 ### Crystal
