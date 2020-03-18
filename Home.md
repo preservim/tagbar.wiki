@@ -732,7 +732,9 @@ let g:tagbar_type_make = {
 
 ### Markdown
 
-Add the following to your `~/.ctags`:
+Please use Universan Ctags which has support built in. No additional configuration is required beyond setting the path to the proper version of universal-ctags.
+
+For older exuberant-ctags you can add add the following to your `~/.ctags`:
 
 ```
 --langdef=markdown
