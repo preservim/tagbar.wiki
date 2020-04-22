@@ -438,7 +438,7 @@ let g:tagbar_type_elixir = {
 Based on the [vimwiki script](https://github.com/vimwiki/utils/blob/master/vwtags.py), here is a [python script for elm tags](https://gist.github.com/MaximeWack/388c393b7db290dd732f0a2d403118c5). 
 
 This script creates tags for:
-- imports, indicating their alias and exposed functions/types as signatures
+- imports, indicating their alias and exposed functions/types as a signature
 - types
 - functions with signature
 
@@ -457,7 +457,7 @@ let g:tagbar_type_elm = {
 ```
 
 Don't forget to edit the *ctagsbin* parameter to point to the script.
-More informations [here](https://www.maximewack.com/post/tagbar/).
+More information [here](https://www.maximewack.com/post/tagbar/).
 
 ### Fountain
 
@@ -1080,6 +1080,34 @@ let g:tagbar_type_r = {
     \ ]
 \ }
 ```
+
+### Rmd
+
+Based on the [vimwiki script](https://github.com/vimwiki/utils/blob/master/vwtags.py), here is a [python script for Rmarkdown tags](https://gist.github.com/MaximeWack/cdbdcd373d68d1fe5b3aca22e3dcfe46).
+
+This script creates tags for:
+- Rmarkdown headers, hierarchicaly, indicating the CSS class as signature
+- code chunks, organized inside their respective header, indicating the chunk options as signature
+- functions
+- variables
+
+Enable in your .vimrc with :
+
+```vim
+let g:tagbar_type_rmd = {
+          \   'ctagstype':'rmd'
+          \ , 'kinds':['h:header', 'c:chunk', 'f:function', 'v:variable']
+          \ , 'sro':'&&&'
+          \ , 'kind2scope':{'h':'header', 'c':'chunk'}
+          \ , 'sort':0
+          \ , 'ctagsbin':'/path/to/rmdtags.py'
+          \ , 'ctagsargs': ''
+          \ }
+```
+
+Don't forget to edit the *ctagsbin* parameter to point to the script.
+More information [here](https://www.maximewack.com/post/tagbar/).
+
 
 ### reStructuredText
 
