@@ -433,6 +433,31 @@ let g:tagbar_type_elixir = {
     \ 'sort' : 0
 \ }
 ```
+### Elm
+
+Based on the [vimwiki script](https://github.com/vimwiki/utils/blob/master/vwtags.py), here is a [python script for elm tags](https://gist.github.com/MaximeWack/388c393b7db290dd732f0a2d403118c5). 
+
+This script creates tags for:
+- imports, indicating their alias and exposed functions/types
+- types
+- functions, indicating their signature
+
+Enable in your .vimrc with:
+
+```vim
+let g:tagbar_type_elm = {
+          \   'ctagstype':'elm'
+          \ , 'kinds':['h:header', 'i:import', 't:type', 'f:function', 'e:exposing']
+          \ , 'sro':'&&&'
+          \ , 'kind2scope':{ 'h':'header', 'i':'import'}
+          \ , 'sort':0
+          \ , 'ctagsbin':'/path/to/elmtags.py'
+          \ , 'ctagsargs': ''
+          \ }
+```
+
+Don't forget to edit the *ctagsbin* parameter to point to the script.
+More informations [here](https://www.maximewack.com/post/tagbar/).
 
 ### Fountain
 
