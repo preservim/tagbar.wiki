@@ -438,9 +438,9 @@ let g:tagbar_type_elixir = {
 Based on the [vimwiki script](https://github.com/vimwiki/utils/blob/master/vwtags.py), here is a [python script for elm tags](https://gist.github.com/MaximeWack/388c393b7db290dd732f0a2d403118c5). 
 
 This script creates tags for:
-- imports, indicating their alias and exposed functions/types
+- imports, indicating their alias and exposed functions/types as signatures
 - types
-- functions, indicating their signature
+- functions with signature
 
 Enable in your .vimrc with:
 
