@@ -61,6 +61,144 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+## overview
+
+tagbar refered tag file. universal-ctags has more support languages than excuberant-ctags. Many of this wiki's entry mentioned excuberant-ctags. if you can install universal-ctags, please do `ctags --list-languages`.  you can see 118 languages such as asciidoc. (2020-09-06T19:26:10)
+
+```text
+$ ctags --version
+Universal Ctags 0.0.0, Copyright (C) 2015 Universal Ctags Team
+Universal Ctags is derived from Exuberant Ctags.
+Exuberant Ctags 5.8, Copyright (C) 1996-2009 Darren Hiebert
+  Compiled: Aug 24 2020, 09:57:20
+  URL: https://ctags.io/
+  Optional compiled features: +wildcards, +regex, +iconv, +option-directory, +xpath, +json, +interactive, +sandbox, +yaml, +packcc
+
+$ ctags --list-languages|wc
+    118     121     831
+
+$ ctags --list-languages
+Ada
+AnsiblePlaybook
+Ant
+Asciidoc
+Asm
+Asp
+Autoconf
+AutoIt
+Automake
+Awk
+Basic
+BETA
+BibTeX
+C
+C#
+C++
+Clojure
+CMake
+Cobol
+CPreProcessor
+CSS
+Ctags
+CUDA
+D
+DBusIntrospect
+Diff
+DosBatch
+DTD
+DTS
+Eiffel
+Elixir
+Elm
+EmacsLisp
+Erlang
+Falcon
+Flex
+Fortran
+Fypp
+Gdbinit
+Glade
+Go
+HTML
+Iniconf
+Inko
+ITcl
+Java
+JavaProperties
+JavaScript
+JSON
+Kconfig
+LdScript
+Lisp
+Lua
+M4
+Make
+Man
+Markdown
+MatLab
+Maven2
+Moose
+Myrddin
+NSIS
+ObjectiveC
+OCaml
+OldC [disabled]
+OldC++ [disabled]
+Pascal
+Passwd
+Perl
+Perl6
+PHP
+PlistXML
+Pod
+PowerShell
+Protobuf
+PuppetManifest
+Python
+PythonLoggingConfig
+QemuHX
+QtMoc
+R
+RelaxNG
+ReStructuredText
+REXX
+Robot
+RpmSpec
+RSpec
+Ruby
+Rust
+Scheme
+SCSS
+Sh
+SLang
+SML
+SQL
+SVG
+SystemdUnit
+SystemTap
+SystemVerilog
+Tcl
+TclOO
+Tex
+TeXBeamer
+TTCN
+TypeScript
+Unknown [disabled]
+Varlink
+Vera
+Verilog
+VHDL
+Vim
+WindRes
+XML
+XSLT
+YACC
+Yaml
+YumRepo
+Zephir
+```
+
+## language support
 
 ### Ada
 
@@ -133,6 +271,8 @@ let g:tagbar_type_armasm = {
 ```
 
 ### AsciiDoc
+
+if you use universal-ctags, you don't need to changes below. And Tagbar has already done. You can check <https://github.com/majutsushi/tagbar/blob/master/autoload/tagbar/types/uctags.vim>.
 
 *Single-line section titles only. Hierarchy is produced synthetically since regex matching does not support scopes.*
 
