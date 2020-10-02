@@ -1534,7 +1534,7 @@ let g:tagbar_type_systemverilog = {
 
 ##### Universal Ctags
 
-No additional configuration necessary; Tagbar supports `universal-ctags` TS output.
+No additional configuration necessary; Tagbar supports `universal-ctags` TS output. (If you're using an old config that relies on the `tstags` package, you'll find that removing it in favor of the built-in `u-ctags` support is far more accurate.)
 
 ##### Exuberant Ctags (Vanilla)
 
