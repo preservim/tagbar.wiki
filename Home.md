@@ -1275,6 +1275,20 @@ let g:tagbar_type_rst = {
 \ }
 ```
 
+Universal ctags just works fine too.
+
+```
+let g:tagbar_type_rst = {
+            \ 'ctagstype' : 'ReStructuredText',
+            \ 'kinds' : [
+            \     'c:chapter',
+            \     's:article',
+            \     'S:section',
+            \ ],
+            \ "sort" : 0
+            \ }
+```
+
 ### Ruby
 
 Using [Universal Ctags](https://github.com/universal-ctags/ctags) provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
