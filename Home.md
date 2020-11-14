@@ -886,7 +886,7 @@ let g:tagbar_type_julia = {
 To add support for jumping to Makefile targets, add the following to your `~/.ctags`:
 
 ```
---regex-make=/^([^# \t]*):/\1/t,target/
+--regex-make=/^([^# \t:]*):/\1/t,target/
 ```
 
 ... and the following in `vimrc`:
