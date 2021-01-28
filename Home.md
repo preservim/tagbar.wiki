@@ -869,6 +869,7 @@ Add the following to your `~/.ctags`:
 --regex-jsonnet=/^[ \t]*local ([A-Za-z0-9_]+)/\1/v,variable/
 --regex-jsonnet=/^[ \t]*([A-Za-z0-9_]+):::?/\1/m,member/
 --regex-jsonnet=/^[ \t]*([A-Za-z0-9_]+)\([^)]*\):::?/\1/f,function/
+```
 
 ... and the following in `vimrc`:
 
