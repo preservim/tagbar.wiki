@@ -28,6 +28,7 @@
     - [Possibly better Javascript RegExs](#possibly-better-javascript-regexs)
     - [RomainL's Javascript RegExs](#romainls-javascript-regexs)
 - [JSON](#json)
+- [Jsonnet](#jsonnet)
 - [Julia](#julia)
 - [Makefile (targets)](#makefile-targets)
 - [Markdown](#markdown)
@@ -127,6 +128,7 @@ Java
 JavaProperties
 JavaScript
 JSON
+Jsonnet
 Kconfig
 LdScript
 Lisp
@@ -855,6 +857,29 @@ let g:tagbar_type_json = {
     \ 'sort' : 0
     \ }
 ```
+
+### Jsonnet
+
+Add the following to your `~/.ctags`:
+
+```
+--langdef=Jsonnet
+--langmap=Jsonnet:.jsonnet
+--langmap=Jsonnet:.libsonnet
+--regex-jsonnet=/^[ \t]*local ([A-Za-z0-9_]+)/\1/v,variable/
+--regex-jsonnet=/^[ \t]*([A-Za-z0-9_]+):::?/\1/m,member/
+--regex-jsonnet=/^[ \t]*([A-Za-z0-9_]+)\([^)]*\):::?/\1/f,function/
+
+... and the following in `vimrc`:
+
+``` vim
+let g:tagbar_type_jsonnet = {                                                   
+    \ 'ctagstype' : 'jsonnet',                                                    
+    \ 'kinds'     : [                                                             
+        \ 'f:function', 'm:member', 'v:variable']                                 
+    \ }   
+```
+
 ### Julia
 
 Add the following to your `~/.ctags`:
