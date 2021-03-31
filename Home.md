@@ -630,6 +630,30 @@ let g:tagbar_type_fountain = {
     \}
 ```
 
+### GAP
+
+Add the following to your `vimrc`:
+```
+let g:tagbar_type_gap = {
+    \ 'ctagstype' : 'gap',
+    \ 'kinds' : [
+        \ 'f:function',
+        \ 'v:value',
+        \ 'm:method',
+        \ 't:truemethod',
+        \ 'd:documentation',
+        \ 'c:category',
+        \ 'r:representation',
+        \ 'i:infoclass',
+        \ 'a:attribute',
+        \ 'p:property',
+        \ 's:synonym',
+        \ 'g:gfunction',
+        \ 'o:operation'
+    \ ]
+\ }
+```
+
 ### Google Go
 
 Proper Go support is provided by the [gotags](https://github.com/jstemmer/gotags) project, complete with how to configure Tagbar to make use of it.
