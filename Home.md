@@ -1628,8 +1628,6 @@ let g:tagbar_type_systemverilog = {
      \}
 ```
 
-### TypeScript
-
 ### Terraform (HCL)
 
 1. Add the following to your ctags configuration:
@@ -1679,6 +1677,8 @@ NOTE: a limitation of this, ctags will not generate tags for variables defined
 in `local` block because we don't provide a regex for it in step 1.
 It would require something more complicated because locals are defined inside a
 block (so a simple prefix-match regex is not enough).
+
+### TypeScript
 
 ##### Universal Ctags
 
