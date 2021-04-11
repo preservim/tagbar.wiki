@@ -51,6 +51,7 @@
     - [universal-ctags variant](#universal-ctags-variant)
   - [Scala](#scala)
   - [systemverilog](#systemverilog)
+  - [Terraform (HCL)](#terraform-hcl)
   - [TypeScript](#typescript)
       - [Universal Ctags](#universal-ctags)
       - [Exuberant Ctags (Vanilla)](#exuberant-ctags-vanilla)
@@ -1628,6 +1629,56 @@ let g:tagbar_type_systemverilog = {
 ```
 
 ### TypeScript
+
+### Terraform (HCL)
+
+1. Add the following to your ctags configuration:
+
+```
+--langdef=tf
+--langmap=tf:.tf.tfvars
+--regex-tf=/^[[:space:]]*resource[[:space:]]*"([^"]*)"[[:space:]]*"([^"]*)"/\2/r,Resource/
+--regex-tf=/^[[:space:]]*data[[:space:]]*"([^"]*)"[[:space:]]*"([^"]*)"/\2/d,Data/
+--regex-tf=/^[[:space:]]*variable[[:space:]]*"([^"]*)"/\1/v,Variable/
+--regex-tf=/^[[:space:]]*provider[[:space:]]*"([^"]*)"/\1/p,Provider/
+--regex-tf=/^[[:space:]]*module[[:space:]]*"([^"]*)"/\1/m,Module/
+--regex-tf=/^[[:space:]]*output[[:space:]]*"([^"]*)"/\1/o,Output/
+--regex-tf=/^([a-z0-9_]+)[[:space:]]*=/\1/f,TFVar/
+```
+
+For Universal Ctags, this is any file under `~/.ctags.d/*.ctags`.
+Suggest using `~/.ctags.d/terraform.ctags`.
+
+For Exuberant Ctags, probably `~/.ctags`.
+
+2. Add the following to `~/.vimrc`
+
+```vim
+let g:tagbar_type_tf = {
+  \ 'ctagstype': 'tf',
+  \ 'kinds': [
+    \ 'r:Resource',
+    \ 'R:Resource',
+    \ 'd:Data',
+    \ 'D:Data',
+    \ 'v:Variable',
+    \ 'V:Variable',
+    \ 'p:Provider',
+    \ 'P:Provider',
+    \ 'm:Module',
+    \ 'M:Module',
+    \ 'o:Output',
+    \ 'O:Output',
+    \ 'f:TFVar',
+    \ 'F:TFVar'
+  \ ]
+\ }
+```
+
+NOTE: a limitation of this, ctags will not generate tags for variables defined
+in `local` block because we don't provide a regex for it in step 1.
+It would require something more complicated because locals are defined inside a
+block (so a simple prefix-match regex is not enough).
 
 ##### Universal Ctags
 
