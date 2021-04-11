@@ -1649,6 +1649,8 @@ Suggest using `~/.ctags.d/terraform.ctags`.
 
 For Exuberant Ctags, probably `~/.ctags`.
 
+(Credit: ctags configuration and regexes derived from: https://github.com/juliosueiras/vim-terraform-completion/blob/master/ctags/terraform.ctags)
+
 2. Add the following to `~/.vimrc`
 
 ```vim
