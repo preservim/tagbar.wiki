@@ -1901,8 +1901,6 @@ let g:tagbar_type_yaml = {
 ```
 ### Zig
 
-### Crystal
-
 Add this to your `~/.ctags`:
 
 ```
