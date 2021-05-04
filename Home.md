@@ -1373,6 +1373,20 @@ let g:tagbar_type_rst = {
             \ }
 ```
 
+### Robot
+
+Robot support requires the use of Universal Ctags, which is a up-to-date and maintained version of Exuberant Ctags with support for more languages. Add following configuration in your .vimrc:
+``` vim
+let g:tagbar_type_robot= {
+            \ 'ctagstype' : 'robot',
+            \ 'kinds'     : [
+            \'t:testcases',
+            \'k:keywords',
+            \'v:variables'
+  \]
+\}
+```
+
 ### Ruby
 
 Using [Universal Ctags](https://github.com/universal-ctags/ctags) provides additional support for RSpec context and describe kinds. Patrik Sundberg has created [an updated configuration](https://github.com/majutsushi/tagbar/pull/92) that makes use of it:
