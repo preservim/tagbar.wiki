@@ -46,6 +46,7 @@
   - [R](#r)
   - [Rmd](#rmd)
   - [reStructuredText](#restructuredtext)
+  - [Robot](#robot)
   - [Ruby](#ruby)
   - [Rust](#rust)
     - [universal-ctags variant](#universal-ctags-variant)
