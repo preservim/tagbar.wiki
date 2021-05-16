@@ -1311,6 +1311,23 @@ let g:tagbar_type_r = {
 \ }
 ```
 
+### RISC-V ASM
+
+If you installed [henry-hsieh/riscv-asm-vim](https://github.com/henry-hsieh/riscv-asm-vim.git) for syntax coloring of RISC-V assembly, add the following to you `.vimrc`:
+
+```vim
+let g:tagbar_type_riscv_asm = {
+    \ 'ctagsbin'  : 'ctags',
+    \ 'ctagsargs' : '-f- --format=2 --excmd=pattern --fields=nksSa --extra= --sort=no --language-force=asm',
+    \ 'kinds' : [
+        \ 'm:macros:0:1',
+        \ 't:types:0:1',
+        \ 'd:defines:0:1',
+        \ 'l:labels:0:1'
+    \ ]
+\}
+```
+
 ### Rmd
 
 Based on the [vimwiki script](https://github.com/vimwiki/utils/blob/master/vwtags.py), here is a [python script for Rmarkdown tags](https://gist.github.com/MaximeWack/cdbdcd373d68d1fe5b3aca22e3dcfe46).
