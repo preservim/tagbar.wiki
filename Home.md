@@ -1364,6 +1364,21 @@ let g:tagbar_type_r = {
 \ }
 ```
 
+By the way,ctags-universal has support R already, and if you have already install ctags-universal, you can write:
+
+```vim
+let g:tagbar_type_r = {
+    \ 'ctagsbin'  : 'ctags-universal',
+    \ 'ctagstype' : 'r',
+    \ 'kinds'     : [
+        \ 'f:Functions',
+        \ 'g:GlobalVariables',
+        \ 'v:FunctionVariables',
+    \ ]
+\ }
+
+```
+
 ### RISC-V ASM
 
 If you installed [henry-hsieh/riscv-asm-vim](https://github.com/henry-hsieh/riscv-asm-vim.git) for syntax coloring of RISC-V assembly, add the following to you `.vimrc`:
