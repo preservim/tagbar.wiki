@@ -33,6 +33,7 @@
   - [JSON](#json)
   - [Jsonnet](#jsonnet)
   - [Julia](#julia)
+  - [Kotlin](#kotlin)
   - [Makefile (targets)](#makefile-targets)
   - [Markdown](#markdown)
   - [MediaWiki](#mediawiki)
@@ -935,6 +936,58 @@ let g:tagbar_type_julia = {
     \ 'kinds'     : [
         \ 't:struct', 'f:function', 'm:macro', 'c:const']
     \ }
+```
+
+### kotlin
+
+Add these to your ctags(if you use universal-ctags add it to ~/.ctags.d/kotlin.ctags):
+
+```
+# Regex for Kotlin
+--langdef=kotlin
+--langmap=kotlin:+.kt
+--langmap=kotlin:+.kts
+--regex-kotlin=/^[[:space:]]*((abstract|final|sealed|implicit|lazy|inner|open)[[:space:]]*)*(private[^ ]*|protected)?[[:space:]]*class[[:space:]]+([[:alnum:]_:]+)/\4/c,classes/
+--regex-kotlin=/^[[:space:]]*((abstract|final|sealed|implicit|lazy)[[:space:]]*)*(private[^ ]*|protected)?[[:space:]]*object[[:space:]]+([[:alnum:]_:]+)/\4/o,objects/
+--regex-kotlin=/^[[:space:]]*((abstract|final|sealed|implicit|lazy|open)[[:space:]]*)*(private[^ ]*|protected)?[[:space:]]*((abstract|final|sealed|implicit|lazy)[[:space:]]*)*data class[[:space:]]+([[:alnum:]_:]+)/\6/d,data classes/
+--regex-kotlin=/^[[:space:]]*((abstract|final|sealed|implicit|lazy)[[:space:]]*)*(private[^ ]*|protected)?[[:space:]]*interface[[:space:]]+([[:alnum:]_:]+)/\4/i,interfaces/
+--regex-kotlin=/^[[:space:]]*type[[:space:]]+([[:alnum:]_:]+)/\1/T,types/
+--regex-kotlin=/^[[:space:]]*((abstract|final|sealed|implicit|lazy|override|open|private[^ ]*(\[[a-z]*\])*|protected)[[:space:]]*)*fun[[:space:]]+([[:alnum:]_:]+)/\4/m,methods/
+--regex-kotlin=/^[[:space:]]*((abstract|final|sealed|implicit|lazy|override|private[^ ]*|protected)[[:space:]]*)*(const[[:space:]])*val[[:space:]]+([[:alnum:]_]+)/\4/C,constants/
+--regex-kotlin=/^[[:space:]]*((abstract|final|sealed|implicit|lazy|override|private[^ ]*|protected)[[:space:]]*)*(lateinit[[:space:]]*)*var[[:space:]]+([[:alnum:]_]+)/\4/v,variables/
+--regex-kotlin=/^[[:space:]]*package[[:space:]]+([[:alnum:]_.:]+)/\1/p,packages/
+--regex-kotlin=/^[[:space:]]*import[[:space:]]+([[:alnum:]_.:]+)/\1/I,imports/
+```
+
+add these to ~/.vimrc
+
+```vim
+let g:tagbar_type_kotlin = {
+    \ 'ctagstype' : 'kotlin',
+    \ 'ctagsbin' : 'ctags-universal',
+    \ 'kinds'     : [
+        \ 'c:classes:0:1',
+        \ 'f:functions',
+        \ 'g:enums',
+        \ 'u:unions',
+        \ 's:structs',
+        \ 'm:members'
+    \ ],
+    \'sro': '.',
+    \ 'kind2scope' : {
+        \ 'c' : 'class',
+        \ 'g' : 'enum',
+        \ 's' : 'struct',
+        \ 'u' : 'union'
+    \},
+    \ 'scope2kind' : {
+        \ 'enum'      : 'g',
+        \ 'class'     : 'c',
+        \ 'struct'    : 's',
+        \ 'union'     : 'u'
+    \ }
+\ }
+
 ```
 
 ### Makefile (targets)
