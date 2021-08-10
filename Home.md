@@ -905,11 +905,12 @@ Add the following to your `~/.ctags`:
 ... and the following in `vimrc`:
 
 ``` vim
-let g:tagbar_type_jsonnet = {                                                   
-    \ 'ctagstype' : 'jsonnet',                                                    
-    \ 'kinds'     : [                                                             
-        \ 'f:function', 'm:member', 'v:variable']                                 
-    \ }   
+let g:tagbar_type_jsonnet = {
+    \ 'ctagstype' : 'jsonnet',
+    \ 'kinds'     : [
+        \ 'f:function', 'm:member', 'v:variable'
+    \ ],
+\ }
 ```
 
 ### Julia
