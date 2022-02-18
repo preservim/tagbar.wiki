@@ -25,6 +25,7 @@
   - [Groovy](#groovy)
   - [Haskell](#haskell)
   - [IDL (Interactive Data Language)](#idl-interactive-data-language)
+  - [Jack](#jack)
   - [JavaScript](#javascript)
       - [jsctags (*depends on* Tern) ** Recommended **](#jsctags-depends-on-tern--recommended-)
       - [Ctags Regex](#ctags-regex)
@@ -45,6 +46,7 @@
   - [PowerShell](#powershell)
   - [Puppet](#puppet)
   - [R](#r)
+  - [RISC-V ASM](#risc-v-asm)
   - [Rmd](#rmd)
   - [reStructuredText](#restructuredtext)
   - [Robot](#robot)
@@ -65,7 +67,6 @@
   - [XSLT](#xslt)
   - [Yaml](#yaml)
   - [Zig](#zig)
-  - [Crystal](#crystal-1)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -794,6 +795,52 @@ let g:tagbar_type_idlang = {
         \ 'c:Common Blocks'
         \ ]
     \ }
+```
+
+### Jack
+
+Add the following to your `$HOME/.ctags.d/jack.ctags`:
+
+```
+--langdef=Jack
+--langmap=Jack:.jack
+
+--kinddef-Jack=C,Class,class definitions
+--kinddef-Jack=s,static,static declarations
+--kinddef-Jack=d,field,field declarations
+--kinddef-Jack=c,constructor,constructor definitions
+--kinddef-Jack=m,method,method definitions
+--kinddef-Jack=f,function,function definitions
+
+--regex-Jack=/^[[:blank:]]*\/\///{exclusive}
+--regex-Jack=/^class +(\w+) +\{$/\1/C/{scope=push}{exclusive}
+--regex-Jack=/^\}//{scope=pop}{exclusive}
+
+--regex-Jack=/^\W+static (\w+) (\w+);/\1 \2/s/{scope=ref}
+--regex-Jack=/^\W+field (\w+) (\w+);/\1 \2/d/{scope=ref}
+--regex-Jack=/^\W+constructor \w+ (\w+)\(([^)]*)\)/\1(\2)/c/{scope=ref}
+--regex-Jack=/^\W+method (\w+) (\w+)\(([^)]*)\)/\1 \2(\3)/m/{scope=ref}
+--regex-Jack=/^\W+function (\w+) (\w+)\(([^)]*)\)/\1 \2(\3)/f/{scope=ref}
+```
+
+... and the following in `vimrc`:
+
+``` vim
+let g:tagbar_type_jack = {
+    \ 'ctagstype': 'jack',
+    \ 'kinds' : [
+        \'C:Class',
+        \'s:static',
+        \'d:field',
+        \'c:constructor',
+        \'m:method',
+        \'f:function',
+    \ ],
+    \ 'sro' : '.',
+    \ 'kind2scope' : {
+        \ 'C' : 'Class',
+    \ },
+\ }
 ```
 
 ### JavaScript
