@@ -387,7 +387,41 @@ The documentation of the newer [`biblatex`](http://mirrors.ctan.org/macros/latex
 
 ### Clojure
 
-See (http://clojurewise.blogspot.cz/2010/03/using-ctags-with-clojure.html).
+Add this to your `~/.ctags`:
+
+```
+--langdef=clojure
+--langmap=clojure:.clj
+--langmap=clojure:+.cljs
+--langmap=clojure:+.cljc
+--regex-clojure=/\(def ([-[:alnum:]*+!_:\/.?]+)/\1/d,def/
+--regex-clojure=/\(defonce ([-[:alnum:]*+!_:\/.?]+)/\1/d,def/
+--regex-clojure=/\(defn-? ([-[:alnum:]*+!_:\/.?]+)/\1/f,function/
+--regex-clojure=/\(defmacro ([-[:alnum:]*+!_:\/.?]+)/\1/m,macro/
+--regex-clojure=/\(defmulti ([-[:alnum:]*+!_:\/.?]+)/\1/u,multimethod/
+--regex-clojure=/\(defmethod ([-[:alnum:]*+!_:\/.?]+ [-[:alnum:]*+!_:\/.?]+)/\1/u,multimethod/
+--regex-clojure=/\(defstruct ([-[:alnum:]*+!_:\/.?]+)/\1/s,struct/
+--regex-clojure=/\(deftype ([-[:alnum:]*+!_:\/.?]+)/\1/t,type/
+--regex-clojure=/\(defprotocol ([-[:alnum:]*+!_:\/.?]+)/\1/p,protocol/
+```
+
+Add this to your `~/.vimrc`:
+
+```vim
+let g:tagbar_type_clojure = {
+    \ 'ctagstype' : 'clojure',
+    \ 'kinds' : [
+        \ 'd:defs',
+        \ 'f:functions',
+        \ 'm:macros',
+        \ 'u:multimethods',
+        \ 's:structs',
+        \ 'r:records',
+        \ 't:types',
+        \ 'p:protocols',
+    \ ]
+\ }
+```
 
 ### CoffeeScript
 
