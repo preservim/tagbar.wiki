@@ -394,15 +394,15 @@ Add this to your `~/.ctags`:
 --langmap=clojure:.clj
 --langmap=clojure:+.cljs
 --langmap=clojure:+.cljc
---regex-clojure=/\(def ([-[:alnum:]*+!_:\/.?]+)/\1/d,def/
---regex-clojure=/\(defonce ([-[:alnum:]*+!_:\/.?]+)/\1/d,def/
---regex-clojure=/\(defn-? ([-[:alnum:]*+!_:\/.?]+)/\1/f,function/
---regex-clojure=/\(defmacro ([-[:alnum:]*+!_:\/.?]+)/\1/m,macro/
---regex-clojure=/\(defmulti ([-[:alnum:]*+!_:\/.?]+)/\1/u,multimethod/
---regex-clojure=/\(defmethod ([-[:alnum:]*+!_:\/.?]+ [-[:alnum:]*+!_:\/.?]+)/\1/u,multimethod/
---regex-clojure=/\(defstruct ([-[:alnum:]*+!_:\/.?]+)/\1/s,struct/
---regex-clojure=/\(deftype ([-[:alnum:]*+!_:\/.?]+)/\1/t,type/
---regex-clojure=/\(defprotocol ([-[:alnum:]*+!_:\/.?]+)/\1/p,protocol/
+--regex-clojure=/\(def ([^ ]+)/\1/d,def/
+--regex-clojure=/\(defonce ([^ ]+)/\1/d,def/
+--regex-clojure=/\(defn-? ([^ ]+)/\1/f,function/
+--regex-clojure=/\(defmacro ([^ ]+)/\1/m,macro/
+--regex-clojure=/\(defmulti ([^ ]+)/\1/u,multimethod/
+--regex-clojure=/\(defmethod ([^ ]+ [^ ]+)/\1/u,multimethod/
+--regex-clojure=/\(defstruct ([^ ]+)/\1/s,struct/
+--regex-clojure=/\(deftype ([^ ]+)/\1/t,type/
+--regex-clojure=/\(defprotocol ([^ ]+)/\1/p,protocol/
 ```
 
 Add this to your `~/.vimrc`:
