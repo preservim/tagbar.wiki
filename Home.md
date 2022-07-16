@@ -1,3 +1,7 @@
+**Note:** Tagbar is documented using VIM's inline help system, run `:help tagbar` after installation for setup and usage instructions.
+
+----
+
 ## Support for additional filetypes
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
