@@ -1650,7 +1650,7 @@ let g:tagbar_type_rust = {
       \ 'f:functions:1',
       \ 'g:enumerations:1',
       \ 't:type aliases:1:0',
-      \ 'v:constants:1:0',
+      \ 'C:constants:1:0',
       \ 'M:macros:1',
       \ 'm:fields:1:0',
       \ 'e:enum variants:1:0',
