@@ -1394,6 +1394,24 @@ let g:tagbar_type_ps1 = {
 \ }
 ```
 
+If you have universal-ctags, `ctags` will generate PowerShell tags.
+In this case, setting `ctags.cnf` is not required.
+
+See the following example.
+
+```vim
+let g:tagbar_type_ps1 = {
+    \ 'ctagstype': 'powershell',
+    \ 'kinds': [
+        \ 'e:enum',
+        \ 'c:class',
+        \ 'f:function',
+        \ 'i:filter',
+        \ 'v:variable'
+    \ ]
+\ }
+```
+
 ### Puppet
 
 Quick and dirty puppet file support. Based on [this](http://comments.gmane.org/gmane.comp.sysutils.puppet.user/6152) mailing list post.
