@@ -510,8 +510,9 @@ let g:tagbar_type_crystal = {
 ```
 
 
-### Cucumber (Gherkin)
+### Cucumber
 
+Aka Gherkin.
 Add this to your `~/.ctags`:
 
 ```
