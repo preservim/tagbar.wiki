@@ -513,7 +513,7 @@ let g:tagbar_type_crystal = {
 ### Cucumber
 
 Aka Gherkin.
-Add this to your `~/.ctags`:
+Add this to your `~/.ctags` or `$HOME/.ctags.d/cucumber.ctags`:
 
 ```
 --langdef=cucumber
