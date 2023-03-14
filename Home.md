@@ -509,7 +509,6 @@ let g:tagbar_type_crystal = {
     \}
 ```
 
-
 ### Cucumber
 
 Aka Gherkin.
@@ -519,8 +518,12 @@ Add this to your `~/.ctags` or `$HOME/.ctags.d/cucumber.ctags`:
 --langdef=cucumber
 --langmap=cucumber:.feature
 --regex-cucumber=/^\s*Background: (.*)$/\1/b,background/
+--regex-cucumber=/^\s*Rule: (.*)$/\1/r,rule/
 --regex-cucumber=/^\s*Scenario: (.*)$/\1/s,scenario/
+--regex-cucumber=/^\s*Exemple: (.*)$/\1/s,scenario/
+--regex-cucumber=/^\s*Example: (.*)$/\1/s,scenario/
 --regex-cucumber=/^\s*Scenario Outline: (.*)$/\1/o,scenariooutline/
+--regex-cucumber=/^\s*Scenario Template: (.*)$/\1/o,scenariooutline/
 ```
 
 And add this to your `.vimrc`:
@@ -529,9 +532,10 @@ And add this to your `.vimrc`:
 let g:tagbar_type_cucumber = {
     \ 'ctagstype' : 'cucumber',
     \ 'kinds' : [
-	\ 'b:background',
-	\ 's:scenario',
-	\ 'o:scenariooutline',
+        \ 'b:background',
+        \ 'r:rule',
+        \ 's:scenario',
+        \ 'o:scenariooutline',
     \ ],
     \ 'sort' : 0
     \ }
