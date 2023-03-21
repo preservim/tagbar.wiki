@@ -66,6 +66,7 @@
       - [Exuberant Ctags (Vanilla)](#exuberant-ctags-vanilla)
   - [UltiSnips](#ultisnips)
   - [VHDL](#vhdl)
+  - [Vlang](#vlang)
   - [WSDL](#wsdl)
   - [Xquery](#xquery)
   - [XSD](#xsd)
@@ -1994,6 +1995,31 @@ let g:tagbar_type_vhdl = {
         \'l:locals'
     \]
 \}
+```
+
+### Vlang
+
+Copy this [ctags config from the Vlang project](https://github.com/vlang/v/blob/968b519be58ffda3a0949e509aa710b273b99ca8/.ctags.d/v.ctags) into your `~/.ctags` or `~/.config/ctags/config.ctags`.
+
+Put this in your .vimrc:
+
+```vim
+let g:tagbar_type_vlang = {
+  \ 'kinds': [
+    \ 'm:imodule',
+    \ 'M:module',
+    \ 'C:cfunction',
+    \ 'f:function',
+    \ 'h:method',
+    \ 'c:const',
+    \ 'v:variable',
+    \ 's:struct',
+    \ 'e:enum',
+    \ 'i:interface',
+    \ 'S:sfield',
+    \ 'E:efield',
+  \ ],
+\ }
 ```
 
 ### WSDL
