@@ -343,6 +343,8 @@ Table of Contents
 
 ### Bib
 
+ℹ️ Native BibTeX support has been added, so no need for a custom configuration anymore. The below is kept as an example or for older setups. This only includes the kinds supported by universal-ctags 6.0.2.
+
 `~/.ctags`
 ```
 --langdef=bib
