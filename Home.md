@@ -15,6 +15,7 @@
   - [ArmAsm](#armasm)
   - [AsciiDoc](#asciidoc)
   - [Bib](#bib)
+  - [BibLaTeX](#biblatex)
   - [Clojure](#clojure)
   - [CoffeeScript](#coffeescript)
   - [Crystal](#crystal)
@@ -389,10 +390,19 @@ let g:tagbar_type_bib = {
 ```
 Document types taken from https://en.wikipedia.org/wiki/BibTeX#Bibliographic_information_file.
 
+### BibLaTeX
 The documentation of the newer [`biblatex`](http://mirrors.ctan.org/macros/latex/contrib/biblatex/doc/biblatex.pdf) package contains a different list: `article`, `book`, `booklet`, `collection`, `manual`, `misc`, `online`, `patent`, `periodical`, `proceedings`, `reference`, `report`, `set`, `thesis`, `unpublished`, `xdata`. Additionally following variants are given
 - multi-volume: `mvbook`, `mvcollection`, `mvproceedings`, `mvreference`
 - within: `inbook`, `bookinbook`, `incollection`, `inproceedings`, `inreference`
 - supplements: `suppbook`, `suppcollection`, `suppperiodical`
+
+VIM does not have a known filetype extension to differentiate a `.bib` file as BibTeX separate from BibLaTeX. However ctags supports both BibTeX and BibLaTeX, so there are two definitions in tagbar (one for each). So to get VIM to recognize BibLaTeX files, it is necessary to define a custom filetype recognition in your vim configuration. This can be done by adding the following definition in your `.vim/filetype.vim` file.
+
+```vim
+augroup filetypedetect
+    au! BufRead,BufNewFile *.biblatex setfiletype biblatex
+augroup END
+```
 
 ### Clojure
 
