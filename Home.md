@@ -2010,6 +2010,50 @@ let g:tagbar_type_vhdl = {
 \}
 ```
 
+### Vim9 script
+
+### Universal ctags
+Copy this gist: [vim9.ctags](https://gist.github.com/terminatorul/b563855cd6af9a1ed41f36743fe0e9d2) to `~/.ctags.d/vim9.ctags`.
+
+Put this in your `.vimrc`:
+```vim
+let g:tagbar_type_vim =
+    \ {
+    \	'ctagstype': 'vim',
+    \ 	'sro': '.',
+    \ 	'kinds':
+    \ 	[
+    \ 	  'i:imports',
+    \ 	  'T:types',
+    \ 	  'E:enums:1',
+    \ 	  'e:enumerator',
+    \ 	  'V:fields',
+    \ 	  'I:interfaces',
+    \ 	  'L:classes',
+    \ 	  'n:vimball filenames',
+    \ 	  'D:functions',
+    \ 	  'M:methods',
+    \ 	  'g:global variables',
+    \ 	  'K:constants',
+    \ 	  'a:autocommand groups:1',
+    \ 	  'c:commands:0:0',
+    \ 	  'm:maps:1:0'
+    \ 	],
+    \ 	'kind2scope':
+    \ 	{
+    \ 	  'L': 'class',
+    \ 	  'E': 'enum',
+    \ 	  'I': 'interface'
+    \ 	},
+    \ 	'scope2kind':
+    \ 	{
+    \ 	  'class': 'L',
+    \ 	  'enum': 'E',
+    \ 	  'interface': 'I'
+    \ 	}
+    \ }
+```
+
 ### Vlang
 
 Copy this [ctags config from the Vlang project](https://github.com/vlang/v/blob/968b519be58ffda3a0949e509aa710b273b99ca8/.ctags.d/v.ctags) into your `~/.ctags` or `~/.config/ctags/config.ctags`.
