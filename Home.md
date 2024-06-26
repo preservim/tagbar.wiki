@@ -2012,7 +2012,7 @@ let g:tagbar_type_vhdl = {
 
 ### Vim9 script
 
-### Universal ctags
+#### Universal ctags
 Copy this gist: [vim9.ctags](https://gist.github.com/terminatorul/b563855cd6af9a1ed41f36743fe0e9d2) to `~/.ctags.d/vim9.ctags`.
 
 Put this in your `.vimrc`:
