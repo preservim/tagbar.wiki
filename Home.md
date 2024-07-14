@@ -79,21 +79,25 @@
 
 ## overview
 
-tagbar refered tag file. universal-ctags has more support languages than excuberant-ctags. Many of this wiki's entry mentioned excuberant-ctags. if you can install universal-ctags, please do `ctags --list-languages`.  you can see 118 languages such as asciidoc. (2020-09-06T19:26:10)
+tagbar refered tag file. universal-ctags has more support languages than excuberant-ctags. Many of this wiki's entry mentioned excuberant-ctags. if you can install universal-ctags, please do `ctags --list-languages`.  You can see 156 languages such as asciidoc. (2024-07-14T16:03:12)
 
 ```text
 $ ctags --version
-Universal Ctags 0.0.0, Copyright (C) 2015 Universal Ctags Team
+Universal Ctags 6.1.0(p6.1.20240714.0), Copyright (C) 2015-2023 Universal Ctags Team
 Universal Ctags is derived from Exuberant Ctags.
 Exuberant Ctags 5.8, Copyright (C) 1996-2009 Darren Hiebert
-  Compiled: Aug 24 2020, 09:57:20
+  Compiled: Jul 14 2024, 17:37:13
   URL: https://ctags.io/
-  Optional compiled features: +wildcards, +regex, +iconv, +option-directory, +xpath, +json, +interactive, +sandbox, +yaml, +packcc
+  Output version: 0.0
+  Optional compiled features: +wildcards, +regex, +iconv, +option-directory, +xpath, +json, +interactive, +sandbox, +yaml, +packcc, +optscript, +pcre2
+
 
 $ ctags --list-languages|wc
-    118     121     831
+    156     157     1130
 
 $ ctags --list-languages
+Abaqus
+Abc
 Ada
 AnsiblePlaybook
 Ant
@@ -105,7 +109,9 @@ AutoIt
 Automake
 Awk
 Basic
+Bats
 BETA
+BibLaTeX
 BibTeX
 C
 C#
@@ -113,6 +119,8 @@ C++
 Clojure
 CMake
 Cobol
+CobolFree
+CobolVariable
 CPreProcessor
 CSS
 Ctags
@@ -130,23 +138,36 @@ EmacsLisp
 Erlang
 Falcon
 Flex
+Forth
 Fortran
+FrontMatter
+FunctionParameters
 Fypp
 Gdbinit
+GDScript
+GemSpec
 Glade
 Go
+GPerf
+Haskell
+Haxe
 HTML
+I18nRubyGem
 Iniconf
 Inko
+IPythonCell
 ITcl
 Java
 JavaProperties
 JavaScript
 JSON
-Jsonnet
+Julia
 Kconfig
+Kotlin
 LdScript
+LEX
 Lisp
+LiterateHaskell
 Lua
 M4
 Make
@@ -154,18 +175,21 @@ Man
 Markdown
 MatLab
 Maven2
+Meson
+MesonOptions
 Moose
 Myrddin
 NSIS
 ObjectiveC
 OCaml
-OldC [disabled]
-OldC++ [disabled]
+OpenAPI
+Org
 Pascal
 Passwd
 Perl
 Perl6
 PHP
+PkgConfig
 PlistXML
 Pod
 PowerShell
@@ -175,15 +199,23 @@ Python
 PythonLoggingConfig
 QemuHX
 QtMoc
+Quarto
 R
+R6Class
+Rake
+Raku
+RDoc
 RelaxNG
 ReStructuredText
 REXX
+RMarkdown
 Robot
+RpmMacros
 RpmSpec
 RSpec
 Ruby
 Rust
+S4Class
 Scheme
 SCSS
 Sh
@@ -196,11 +228,16 @@ SystemTap
 SystemVerilog
 Tcl
 TclOO
+Terraform
+TerraformVariables
 Tex
 TeXBeamer
+Thrift
 TTCN
+Txt2tags
 TypeScript
 Unknown [disabled]
+V
 Varlink
 Vera
 Verilog
@@ -208,11 +245,13 @@ VHDL
 Vim
 WindRes
 XML
+XRC
 XSLT
 YACC
 Yaml
 YumRepo
 Zephir
+Zsh
 ```
 
 ## language support
@@ -764,6 +803,30 @@ let g:tagbar_type_go = {
         \'c:const'
     \]
 \}
+```
+
+### Godot
+[Godot](https://docs.ctags.io/en/latest/man/ctags-lang-gdscript.7.html) is now supported by Universal Ctags.
+
+Put the following into your `~/.ctags`:
+```
+--langdef=gdscript
+--langmap=gdscript:.gdscript
+--regex-gdscript=/^[ \t]*func[ \t]+([A-Za-z0-9_]+)/\1/f,function/
+--regex-gdscript=/^[ \t]*class[ \t]+([A-Za-z0-9_]+)/\1/c,class/
+--regex-gdscript=/^[ \t]*var[ \t]+([A-Za-z0-9_]+)/\1/v,variable/
+```
+And add this to your `~/.vimrc`:
+```
+let g:tagbar_type_godot = {
+    \ 'ctagsbin' : 'ctags',
+    \ 'ctagsargs' : '-f- --format=2 --excmd=pattern --fields=nksSa --extra= --sort=no --language-force=gdscript',
+    \ 'kinds' : [
+        \ 'f:functions:1:0',
+        \ 'c:classes:1:0',
+        \ 'v:variables:1:0'
+    \ ]
+\ }
 ```
 
 ### Gradle
