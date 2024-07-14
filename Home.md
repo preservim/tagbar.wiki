@@ -1,5 +1,9 @@
 **Note:** Tagbar is documented using VIM's inline help system, run `:help tagbar` after installation for setup and usage instructions.
 
+<!-- Remove this part when TOC's have been updated -->
+**Other Note**: The following languages have been added, but the TOC couldn't be updated.
+- [Godot](#godot)
+
 ----
 
 ## Support for additional filetypes
