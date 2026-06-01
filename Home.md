@@ -293,7 +293,7 @@ let g:tagbar_type_ada = {
 
 ### Ansible
 
-Put this into ~/.ctags
+Put this into ~/.ctags or ~/.ctags.d/ansible.ctags
 
 ```
 --langdef=ansible
@@ -336,7 +336,7 @@ if you use universal-ctags, you don't need to changes below. And Tagbar has alre
 
 *Single-line section titles only. Hierarchy is produced synthetically since regex matching does not support scopes.*
 
-Add the following to your `~/.ctags`:
+Add the following to your `~/.ctags` or `~/.ctags.d/asciidoc.ctags`:
 
 ```
 --langdef=asciidoc
@@ -390,7 +390,7 @@ Table of Contents
 > ℹ️ Native BibTeX support has been added, so no need for a custom configuration anymore. The below is kept as an example or for older setups.
 > This only includes the kinds supported by universal-ctags 6.0.2.
 
-`~/.ctags`
+`~/.ctags` or `~/.ctags.d/bib.ctags`
 ```
 --langdef=bib
 --langmap=bib:.bib
@@ -449,7 +449,7 @@ augroup END
 
 ### Clojure
 
-Add this to your `~/.ctags`:
+Add this to your `~/.ctags` or `~/.ctags.d/clojure.ctags`:
 
 ```
 --langdef=clojure
@@ -504,7 +504,7 @@ let g:tagbar_type_coffee = {
 \ }
 ```
 
-And put this into your `~/.ctags`:
+And put this into your `~/.ctags` or `~/.ctags.d/coffeescript.ctags`:
 
 ```
 " Posix regular expressions for matching interesting items.
@@ -533,7 +533,7 @@ And put this into your `~/.ctags`:
 
 ### Crystal
 
-Add this to your `~/.ctags`:
+Add this to your `~/.ctags.d/crystal.ctags`:
 
 ```
 --langdef=Crystal
@@ -744,7 +744,7 @@ More information [here](https://www.maximewack.com/post/tagbar/).
 
 ### Fountain
 
-Add this to `~/.ctags`:
+Add this to `~/.ctags` or `~/.ctags.d/fountain.ctags`:
 
 ```
 --langdef=fountain
@@ -812,7 +812,7 @@ let g:tagbar_type_go = {
 ### Godot
 [Godot](https://docs.ctags.io/en/latest/man/ctags-lang-gdscript.7.html) is now supported by Universal Ctags.
 
-Put the following into your `~/.ctags`:
+Put the following into your `~/.ctags` or `~/.ctags.d/godot.ctags`:
 ```
 --langdef=gdscript
 --langmap=gdscript:.gdscript
@@ -841,7 +841,7 @@ let g:tagbar_type_godot = {
 
 The following Groovy configuration was provided by [Siddhartha Kasivajhula](https://github.com/countvajhula) based on [this TagList setup](http://www.objectpartners.com/2012/02/21/using-vim-as-your-grails-ide-part-1-navigating-your-project/).
 
-Put this into your `~/.ctags`:
+Put this into your `~/.ctags` or `~/.ctags.d/groovy.ctags`:
 
 ```
 --langdef=groovy
@@ -878,7 +878,7 @@ let g:tagbar_type_groovy = {
 \ }
 ```
 
-Alternatively, you can use [vim-gradle](https://bitbucket.org/sw-samuraj/vim-gradle) plugin, which provides *Groovy* support for *Ctags* and *Tagbar* with no need to configure your `~/.vimrc` and `~/.ctags` files.
+Alternatively, you can use [vim-gradle](https://bitbucket.org/sw-samuraj/vim-gradle) plugin, which provides *Groovy* support for *Ctags* and *Tagbar* with no need to configure your `~/.vimrc`, `~/.ctags` and `~/.ctags.d/` files.
 
 ### Haskell
 
@@ -926,7 +926,7 @@ let g:tagbar_type_haskell = {
 ### IDL (Interactive Data Language)
 
 IDL seems to ignore indentation, hence the optional white space at the start of a line.
-Add the following to your `~/.ctags`:
+Add the following to your `~/.ctags` or `~/.ctags.d/idl.ctags`:
 
 ```
 --langdef=IDL
@@ -1008,7 +1008,7 @@ It works as expected and thanks to Tern, it recognizes the return value of funct
 
 
 ##### Ctags Regex
-The simplest option of all, just append the following code to your `~/.ctags` file. Use this method only when viewing older simple JavaScript files, as scopes and the modern way of JavaScript development is not supported.
+The simplest option of all, just append the following code to your `~/.ctags` file or place it into `~/.ctags.d/js.ctags` file. Use this method only when viewing older simple JavaScript files, as scopes and the modern way of JavaScript development is not supported.
 
 ```
 --langdef=js
@@ -1028,7 +1028,7 @@ The simplest option of all, just append the following code to your `~/.ctags` fi
 <https://github.com/winstonwolff/ctags-javascript-coffeescript>
 
 ##### RomainL's Javascript RegExs
-Copy this to your ~/.ctags : https://raw.githubusercontent.com/romainl/ctags-patterns-for-javascript/master/.ctags
+Copy this to your ~/.ctags or ~/.ctags.d/js.ctags : https://raw.githubusercontent.com/romainl/ctags-patterns-for-javascript/master/.ctags
 
 
 Add this to your vimrc : 
@@ -1090,7 +1090,7 @@ let g:tagbar_type_json = {
 
 ### Jsonnet
 
-Add the following to your `~/.ctags`:
+Add the following to your `~/.ctags` or `~/.ctags.d/jsonnet.ctags`:
 
 ```
 --langdef=Jsonnet
@@ -1114,7 +1114,7 @@ let g:tagbar_type_jsonnet = {
 
 ### Julia
 
-Add the following to your `~/.ctags`:
+Add the following to your `~/.ctags` or `~/.ctags.d/julia.ctags`:
 
 ```
 --langdef=julia
@@ -1192,7 +1192,7 @@ let g:tagbar_type_kotlin = {
 
 ### Makefile (targets)
 
-To add support for jumping to Makefile targets, add the following to your `~/.ctags`:
+To add support for jumping to Makefile targets, add the following to your `~/.ctags` or `~/.ctags.d/makefile.ctags`:
 
 ```
 --regex-make=/^([^# \t:]*):/\1/t,target/
@@ -1322,7 +1322,7 @@ let g:tagbar_type_markdown = {
 
 ### MediaWiki
 
-Put this into ~/.ctags
+Put this into ~/.ctags or ~/.ctags.d/mediawiki.ctags
 
 ```
 --langdef=MediaWiki
@@ -1349,7 +1349,7 @@ And this into your .vimrc
 
 ### NASL
 
-Add the following to your `~/.ctags`:
+Add the following to your `~/.ctags` or `~/.ctags.d/nasl.ctags`:
 
 ```
 --langdef=nasl
@@ -1381,7 +1381,7 @@ let g:tagbar_type_nasl = {
 
 ### Nim
 
-Add this to your `~/.ctags`:
+Add this to your `~/.ctags` or `~/.ctags.d/nim.ctags`:
 
 ```
 --langdef=nim
@@ -1530,7 +1530,7 @@ let g:tagbar_type_ps1 = {
 
 Quick and dirty puppet file support. Based on [this](http://comments.gmane.org/gmane.comp.sysutils.puppet.user/6152) mailing list post.
 
-Add this to your `~/.ctags`:
+Add this to your `~/.ctags` or `~/.ctags.d/puppet.ctags`:
 
 ```
 --langdef=puppet
@@ -1559,7 +1559,7 @@ let g:tagbar_type_puppet = {
 
 Quick-and-dirty R support based on [this](http://stackoverflow.com/a/14542786/1927108) answer on StackOverflow:
 
-Add this to your `~/.ctags`:
+Add this to your `~/.ctags` or `~/.ctags.d/r.ctags`:
 
 ```
 --langdef=R
@@ -1731,7 +1731,7 @@ endif
 
 ### Rust
 
-Put this into ~/.ctags
+Put this into ~/.ctags or ~/.ctags.d/rust.ctags
 
 ```
 --langdef=Rust
@@ -1810,7 +1810,7 @@ let g:tagbar_type_rust = {
 
 You may like to use [vim-scala](https://github.com/derekwyatt/vim-scala), which automatically configures Tagbar and ctags generation with the settings below.
 
-If you don't wish to use vim-scala, however, you can set up the following configuration yourself. Add the ctags language definition to `~/.ctags` ([hat tip to Leonard Ehrenfried](http://leonard.io/blog/2013/04/editing-scala-with-vim/), though this has been enhanced since his post):
+If you don't wish to use vim-scala, however, you can set up the following configuration yourself. Add the ctags language definition to `~/.ctags` or `~/.ctags.d/scala.ctags` ([hat tip to Leonard Ehrenfried](http://leonard.io/blog/2013/04/editing-scala-with-vim/), though this has been enhanced since his post):
 
 ```
 --langdef=scala
@@ -1851,7 +1851,7 @@ let g:tagbar_type_scala = {
 
 ### systemverilog
 
-~/.ctags
+~/.ctags or ~/.ctags.d/verilog.ctags
 
 ```
 --langdef=systemverilog
@@ -2032,7 +2032,7 @@ let g:tagbar_type_typescript = {
 
 **Note**: this configuration is now included in current versions of UltiSnips, so no setup is necessary. The examples are left for historical reference.
 
-To get a simplistic but nice list of snippets while you're editing your [UltiSnips](https://github.com/SirVer/ultisnips) files, put this inside your `~/.ctags`:
+To get a simplistic but nice list of snippets while you're editing your [UltiSnips](https://github.com/SirVer/ultisnips) files, put this inside your `~/.ctags` or `~/.ctags.d/utilsnips.ctags`:
 
 ```
 --langdef=snippets
@@ -2123,7 +2123,7 @@ let g:tagbar_type_vim =
 
 ### Vlang
 
-Copy this [ctags config from the Vlang project](https://github.com/vlang/v/blob/968b519be58ffda3a0949e509aa710b273b99ca8/.ctags.d/v.ctags) into your `~/.ctags` or `~/.config/ctags/config.ctags`.
+Copy this [ctags config from the Vlang project](https://github.com/vlang/v/blob/968b519be58ffda3a0949e509aa710b273b99ca8/.ctags.d/v.ctags) into your `~/.ctags`, `~/.ctags.d/vlang.ctags` or `~/.config/ctags/config.ctags`.
 
 Put this in your .vimrc:
 
@@ -2148,7 +2148,7 @@ let g:tagbar_type_vlang = {
 
 ### WSDL
 
-Put this in your `~/.ctags`:
+Put this in your `~/.ctags` or `~/.ctags.d/wsdl.ctags`:
 
 ```
 --langdef=WSDL
@@ -2179,7 +2179,7 @@ let g:tagbar_type_xml = {
 
 ### Xquery
 
-Put this in your `~/.ctags`:
+Put this in your `~/.ctags` or `~/.ctags.d/xquery.ctags`:
 (make sure to copy the source, as the gist rendering will remove some of the code!)
 
 ```
@@ -2204,7 +2204,7 @@ let g:tagbar_type_xquery = {
 
 ### XSD
 
-Put this in your `~/.ctags`:
+Put this in your `~/.ctags` or `~/.ctags.d/xsd.xtags`:
 
 ```
 --langdef=XSD
@@ -2229,7 +2229,7 @@ let g:tagbar_type_xsd = {
 
 ### XSLT
 
-Put this in your `~/.ctags`:
+Put this in your `~/.ctags` or `~/.ctags.d/xslt.ctags`:
 
 ```
 --langdef=xslt
@@ -2288,7 +2288,7 @@ let g:tagbar_type_yaml = {
 ```
 ### Zig
 
-Add this to your `~/.ctags`:
+Add this to your `~/.ctags` or `~/.ctags.d/zig.ctags`:
 
 ```
 --langdef=Zig
